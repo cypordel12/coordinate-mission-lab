@@ -12,6 +12,9 @@ A responsive, static research-prototype website for the revised COORDINATE gradu
 
 ## Implemented in the frontend
 
+- Light and dark appearance switch with saved preference and operating-system preference on first visit.
+- Explicit smooth back-to-top control with reduced-motion support.
+
 - Updated overview and project-boundary descriptions aligned with the November 2026 revised report.
 - 2.5D field visualization showing one UGV on the ground layer and one UAV at the fixed 30 m aerial layer.
 - Editable scenario controls for vehicle positions, ground speed, nominal UAV speed, battery level/reserve, spare-battery availability, constant wind, safety clearance, time window, and swap duration.

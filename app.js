@@ -41,6 +41,57 @@
   let toastTimer;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Persist the visitor's appearance preference. Dark remains the default visual identity,
+  // while the first visit follows the operating-system preference when available.
+  const themeToggle = $('themeToggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme, persist = true) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    if (themeToggle) {
+      const actionLabel = next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      themeToggle.setAttribute('aria-label', actionLabel);
+      themeToggle.setAttribute('title', actionLabel);
+      themeToggle.setAttribute('aria-pressed', String(next === 'light'));
+      const icon = themeToggle.querySelector('.theme-toggle-icon');
+      const label = themeToggle.querySelector('.theme-toggle-label');
+      if (icon) icon.textContent = next === 'dark' ? '☼' : '☾';
+      if (label) label.textContent = next === 'dark' ? 'LIGHT' : 'DARK';
+    }
+    if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#08121d' : '#f3f7f8');
+    if (persist) {
+      try { localStorage.setItem('coordinate-theme', next); } catch (_) { /* Storage may be disabled. */ }
+    }
+    updateInputs();
+    drawMissionScene();
+    drawHeroScene();
+  }
+
+  let initialTheme = 'dark';
+  try {
+    const savedTheme = localStorage.getItem('coordinate-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') initialTheme = savedTheme;
+    else if (window.matchMedia('(prefers-color-scheme: light)').matches) initialTheme = 'light';
+  } catch (_) {
+    if (window.matchMedia('(prefers-color-scheme: light)').matches) initialTheme = 'light';
+  }
+  document.documentElement.dataset.theme = initialTheme;
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+  // Synchronize the button label and browser chrome with the initial theme.
+  if (themeToggle) {
+    const actionLabel = initialTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    themeToggle.setAttribute('aria-label', actionLabel);
+    themeToggle.setAttribute('title', actionLabel);
+    themeToggle.setAttribute('aria-pressed', String(initialTheme === 'light'));
+    themeToggle.querySelector('.theme-toggle-icon').textContent = initialTheme === 'dark' ? '☼' : '☾';
+    themeToggle.querySelector('.theme-toggle-label').textContent = initialTheme === 'dark' ? 'LIGHT' : 'DARK';
+  }
+  if (themeMeta) themeMeta.setAttribute('content', initialTheme === 'dark' ? '#08121d' : '#f3f7f8');
+
   function settings() {
     return {
       ugvX: +$('ugvX').value, ugvY: +$('ugvY').value, ugvSpeed: +$('ugvSpeed').value,
@@ -90,7 +141,10 @@
     document.querySelectorAll('input[type="range"]').forEach(input => {
       const min = +input.min, max = +input.max, val = +input.value;
       const pct = ((val - min) / (max - min)) * 100;
-      input.style.background = `linear-gradient(90deg, #54e2dc ${pct}%, #263d4a ${pct}%)`;
+      const light = document.documentElement.dataset.theme === 'light';
+      const fill = light ? '#087f86' : '#54e2dc';
+      const rest = light ? '#d5e1e5' : '#263d4a';
+      input.style.background = `linear-gradient(90deg, ${fill} ${pct}%, ${rest} ${pct}%)`;
     });
     $('spareBattery').closest('.toggle-row').classList.toggle('toggle-off', !s.spareBattery);
     drawMissionScene();
@@ -122,8 +176,9 @@
   function drawFieldGrid(ctx, map) {
     const { left, top, size } = map;
     ctx.save();
-    ctx.fillStyle = '#0d2632';
-    ctx.strokeStyle = 'rgba(119, 169, 180, .22)';
+    const lightTheme = document.documentElement.dataset.theme === 'light';
+    ctx.fillStyle = lightTheme ? '#eef5f2' : '#0d2632';
+    ctx.strokeStyle = lightTheme ? 'rgba(65, 112, 121, .22)' : 'rgba(119, 169, 180, .22)';
     ctx.lineWidth = 1;
     ctx.fillRect(left, top, size, size);
     ctx.strokeRect(left, top, size, size);
@@ -131,22 +186,22 @@
     for (let i = 0; i <= 10; i++) {
       const p = left + (size * i / 10);
       const q = top + (size * i / 10);
-      ctx.strokeStyle = i % 2 === 0 ? 'rgba(116, 176, 187, .22)' : 'rgba(116, 176, 187, .09)';
+      ctx.strokeStyle = lightTheme ? (i % 2 === 0 ? 'rgba(65, 112, 121, .20)' : 'rgba(65, 112, 121, .09)') : (i % 2 === 0 ? 'rgba(116, 176, 187, .22)' : 'rgba(116, 176, 187, .09)');
       ctx.beginPath(); ctx.moveTo(p, top); ctx.lineTo(p, top + size); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(left, q); ctx.lineTo(left + size, q); ctx.stroke();
       if (i % 2 === 0) {
-        ctx.font = '9px DM Mono, monospace'; ctx.fillStyle = 'rgba(160, 187, 196, .72)';
+        ctx.font = '9px DM Mono, monospace'; ctx.fillStyle = lightTheme ? 'rgba(55, 88, 99, .78)' : 'rgba(160, 187, 196, .72)';
         ctx.textAlign = 'center'; ctx.fillText((i / 5).toFixed(1), p, top + size + 17);
         ctx.textAlign = 'right'; ctx.fillText((2 - i / 5).toFixed(1), left - 9, q + 3);
       }
     }
     // Headland service road.
     const roadY = map.y(1.6);
-    ctx.fillStyle = 'rgba(84, 226, 220, .075)';
+    ctx.fillStyle = lightTheme ? 'rgba(8, 127, 134, .09)' : 'rgba(84, 226, 220, .075)';
     ctx.fillRect(left, roadY - 13, size, 26);
-    ctx.strokeStyle = 'rgba(84, 226, 220, .20)';
+    ctx.strokeStyle = lightTheme ? 'rgba(8, 127, 134, .28)' : 'rgba(84, 226, 220, .20)';
     ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(left, roadY); ctx.lineTo(left + size, roadY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = 'rgba(84,226,220,.72)'; ctx.textAlign = 'left';
+    ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = lightTheme ? 'rgba(8, 105, 113, .88)' : 'rgba(84,226,220,.72)'; ctx.textAlign = 'left';
     ctx.fillText('HEADLAND SERVICE ROAD', left + 8, roadY - 19);
     ctx.restore();
   }
@@ -230,9 +285,9 @@
     const selected = id === selectedCandidate;
     ctx.save();
     if (selected) { ctx.beginPath(); ctx.arc(x, y, 17 + Math.sin(Date.now()/380)*2, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(84,226,220,.55)'; ctx.lineWidth = 1.5; ctx.stroke(); }
-    ctx.fillStyle = selected ? '#54e2dc' : '#173c49'; ctx.strokeStyle = selected ? '#e1ffff' : '#77a6b2'; ctx.lineWidth = 1.4;
+    ctx.fillStyle = selected ? '#087f86' : (document.documentElement.dataset.theme === 'light' ? '#dce9e8' : '#173c49'); ctx.strokeStyle = selected ? '#e1ffff' : (document.documentElement.dataset.theme === 'light' ? '#6d969b' : '#77a6b2'); ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(x, y, selected ? 7 : 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.font = '9px DM Mono, monospace'; ctx.fillStyle = selected ? '#9dfcf2' : '#a6c0c9'; ctx.textAlign = 'center'; ctx.fillText(id, x, y - 14);
+    ctx.font = '9px DM Mono, monospace'; ctx.fillStyle = selected ? (document.documentElement.dataset.theme === 'light' ? '#075e66' : '#9dfcf2') : (document.documentElement.dataset.theme === 'light' ? '#536f78' : '#a6c0c9'); ctx.textAlign = 'center'; ctx.fillText(id, x, y - 14);
     ctx.restore();
   }
 
@@ -271,17 +326,18 @@
     const uavPos = pathPoint(uavRoute, uavT);
 
     // Coordinate labels and vehicle symbols.
-    ctx.save(); ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = 'rgba(151,180,193,.75)'; ctx.textAlign = 'left';
+    const lightTheme = document.documentElement.dataset.theme === 'light';
+    ctx.save(); ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = lightTheme ? 'rgba(55, 85, 98, .86)' : 'rgba(151,180,193,.75)'; ctx.textAlign = 'left';
     ctx.fillText('UGV LAYER · Z = 0', map.left + 7, map.top + map.size + 35);
-    ctx.fillStyle = 'rgba(84,226,220,.85)'; ctx.fillText('UAV CRUISE LAYER · Z = 30 M', map.left + 7, map.top - 12);
+    ctx.fillStyle = lightTheme ? 'rgba(8, 113, 120, .95)' : 'rgba(84,226,220,.85)'; ctx.fillText('UAV CRUISE LAYER · Z = 30 M', map.left + 7, map.top - 12);
     ctx.restore();
     drawUgv(ctx, map.x(ugvPos[0]), map.y(ugvPos[1]));
     drawUav(ctx, map.x(uavPos[0]), map.y(uavPos[1]) - (landed ? 0 : 10), landed);
 
     // Selected node label and service marker.
     const nx = map.x(node[0]), ny = map.y(node[1]);
-    ctx.save(); ctx.strokeStyle = '#54e2dc'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(nx, ny + 14); ctx.lineTo(nx, ny + 31); ctx.stroke();
-    ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = '#9dfcf2'; ctx.textAlign = 'left'; ctx.fillText('BATTERY SWAP', nx + 12, ny + 28); ctx.restore();
+    ctx.save(); ctx.strokeStyle = lightTheme ? '#087f86' : '#54e2dc'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(nx, ny + 14); ctx.lineTo(nx, ny + 31); ctx.stroke();
+    ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = lightTheme ? '#075e66' : '#9dfcf2'; ctx.textAlign = 'left'; ctx.fillText('BATTERY SWAP', nx + 12, ny + 28); ctx.restore();
 
     // Wind arrow uses report convention: 0 degrees points East.
     const a = -s.windAngle * Math.PI / 180;
@@ -416,6 +472,22 @@
     customInputs = false; $('customState').hidden = true;
     selectedCandidate = 'M1'; updateInputs(); updateSelectedCandidate(); resetScene();
     toast('Report worked-example inputs restored.');
+  }
+
+  // Explicit back-to-top control. Do not rely only on hash navigation:
+  // this works consistently with the sticky header on desktop and mobile.
+  const backToTop = $('backToTop');
+  if (backToTop) {
+    backToTop.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      } catch (error) {
+        // Fallback for older browsers that do not support the options object.
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+    });
   }
 
   // Mobile navigation.

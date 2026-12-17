@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,6 +26,10 @@
       <a class="nav-link" href="#architecture">Architecture</a>
       <a class="nav-link" href="#scope">Scope</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+      <span class="theme-toggle-label">LIGHT</span>
+    </button>
     <a class="header-cta" href="#mission-lab">Open mission lab <span>↗</span></a>
   </header>
 
@@ -241,7 +245,7 @@
           <div class="scope-row scope-excluded"><span class="scope-cross">—</span><div><b>Outside the core scope</b><small>Multiple vehicles, full 3D flight dynamics, live GPS/sensors, real-vehicle control, autonomous battery handling and physical field trials.</small></div></div>
         </div>
       </div>
-      <div class="project-footer reveal"><div class="footer-brand"><span class="brand-mark"><span></span><span></span><span></span></span><b>COORDINATE<span class="brand-dot">.</span></b></div><p>Simulation-based UAV–UGV rendezvous decision support<br>Department of Management Information Systems · İzmir Bakırçay University</p><a href="#top" class="back-top">BACK TO TOP ↑</a></div>
+      <div class="project-footer reveal"><div class="footer-brand"><span class="brand-mark"><span></span><span></span><span></span></span><b>COORDINATE<span class="brand-dot">.</span></b></div><p>Simulation-based UAV–UGV rendezvous decision support<br>Department of Management Information Systems · İzmir Bakırçay University</p><button type="button" class="back-top" id="backToTop" aria-label="Scroll back to the top of the page">BACK TO TOP ↑</button></div>
     </section>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
