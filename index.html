@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script>
-    // Remove the ChatGPT outbound-link tracking parameter from the visible URL.
-    (function () {
-      const url = new URL(window.location.href);
-      if (url.searchParams.get("utm_source") === "chatgpt.com") {
-        url.searchParams.delete("utm_source");
-        const cleanUrl = `${url.pathname}${url.search}${url.hash}`;
-        window.history.replaceState(null, "", cleanUrl);
-      }
-    })();
-  </script>
-  <meta name="theme-color" content="#08121d" />
-  <meta name="description" content="COORDINATE — a simulation-based decision support prototype for stationary UAV–UGV battery-swap rendezvous in precision agriculture." />
-  <title>COORDINATE — UAV–UGV Mission Lab</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b1a27%22%2F%3E%3Cg%20fill%3D%22%2354e2dc%22%3E%3Crect%20x%3D%2213%22%20y%3D%2225%22%20width%3D%228%22%20height%3D%2220%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2213%22%20width%3D%228%22%20height%3D%2238%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%2220%22%20width%3D%228%22%20height%3D%2227%22%20rx%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script>
+(function () {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('utm_source') === 'chatgpt.com') {
+      url.searchParams.delete('utm_source');
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  } catch (_) { /* Keep the page usable if URL APIs are unavailable. */ }
+})();
+</script>
+<meta content="#08121d" name="theme-color"/>
+<meta name="description" content="COORDINATE — a simulation-based decision support prototype for stationary UAV–UGV battery-swap rendezvous in precision agriculture." />
+<title>COORDINATE — UAV–UGV Project Overview</title>
+<link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b1a27%22%2F%3E%3Cg%20fill%3D%22%2354e2dc%22%3E%3Crect%20x%3D%2213%22%20y%3D%2225%22%20width%3D%228%22%20height%3D%2220%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2213%22%20width%3D%228%22%20height%3D%2238%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%2220%22%20width%3D%228%22%20height%3D%2227%22%20rx%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" rel="icon" type="image/svg+xml"/>
+<style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--bg:#08121d;--bg2:#0b1825;--panel:#0f1e2b;--panel2:#122333;--line:rgba(165,194,212,.13);--line2:rgba(165,194,212,.22);--text:#eef6f7;--muted:#93a7b4;--muted2:#607786;--cyan:#54e2dc;--blue:#68a9ff;--violet:#a78bfa;--amber:#f4bd69;--red:#fb7a7a;--green:#70e0b0;--mono:'DM Mono',ui-monospace,monospace;--sans:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--radius:20px;--shadow:0 24px 80px rgba(0,0,0,.22)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;overflow-x:hidden}body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(105,150,173,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(105,150,173,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 82%);pointer-events:none}.ambient{position:fixed;z-index:-1;width:550px;height:550px;border-radius:50%;filter:blur(110px);opacity:.12;pointer-events:none}.ambient-one{background:#257d89;top:-250px;left:20%}.ambient-two{background:#55418e;top:800px;right:-400px}.section-shell{width:min(1320px,calc(100% - 64px));margin:0 auto}.site-header{height:82px;padding:0 max(32px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(8,18,29,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(165,194,212,.1)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}.brand-mark{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;gap:3px;transform:skew(-18deg)}.brand-mark span{width:5px;border-radius:8px;background:var(--cyan);box-shadow:0 0 14px rgba(84,226,220,.35)}.brand-mark span:nth-child(1){height:13px;opacity:.65}.brand-mark span:nth-child(2){height:23px}.brand-mark span:nth-child(3){height:17px;opacity:.8}.brand-name,.footer-brand b{font-size:16px;font-weight:800;letter-spacing:.14em}.brand-dot{color:var(--cyan)}.brand-divider{height:20px;width:1px;background:var(--line2);margin:0 3px}.brand-sub{font:10px var(--mono);letter-spacing:.13em;color:var(--muted)}.main-nav{display:flex;gap:32px;align-items:center}.nav-link{font-size:12px;font-weight:700;color:var(--muted);text-decoration:none;transition:.2s}.nav-link:hover,.nav-link.active{color:var(--text)}.nav-link.active{position:relative}.nav-link.active::after{content:"";position:absolute;bottom:-12px;left:0;width:100%;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.header-cta{border:1px solid rgba(84,226,220,.4);color:var(--cyan);border-radius:99px;text-decoration:none;padding:10px 16px;font-size:11px;font-weight:800;transition:.2s}.header-cta span{margin-left:9px}.header-cta:hover{background:rgba(84,226,220,.1);transform:translateY(-2px)}.mobile-menu{display:none;background:none;border:0;color:white}.hero{padding:96px 0 48px;display:grid;grid-template-columns:.95fr 1.05fr;column-gap:52px;align-items:center;position:relative}.hero-copy{padding:18px 0}.eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--cyan);display:flex;align-items:center;gap:10px}.pulse-dot,.tag-green i,.input-note i,.pending-label i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(112,224,176,.1),0 0 12px rgba(112,224,176,.5);display:inline-block}.eyebrow-line{height:1px;width:38px;background:rgba(84,226,220,.4)}h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(52px,6.2vw,82px);letter-spacing:-.075em;line-height:1.04;margin:25px 0 24px;font-weight:800}.gradient-text{background:linear-gradient(100deg,#f5ffff 0%,#83e8e0 43%,#8dafff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}.hero-lead{font-size:16px;line-height:1.85;color:#a9bbc5;max-width:520px}.hero-actions{display:flex;align-items:center;gap:14px;margin-top:32px}.button{border:0;border-radius:10px;padding:14px 19px;display:inline-flex;align-items:center;justify-content:center;gap:22px;text-decoration:none;font:800 12px var(--sans);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}.button:hover{transform:translateY(-3px)}.button-primary{color:#07191d;background:linear-gradient(105deg,#69e6dc,#86dfc6);box-shadow:0 8px 30px rgba(84,226,220,.16)}.button-primary:hover{box-shadow:0 12px 38px rgba(84,226,220,.28)}.button-quiet{color:#c5d3db;background:transparent;border:1px solid var(--line2)}.button-quiet:hover{background:rgba(255,255,255,.04)}.play-icon{color:var(--cyan);font-size:17px}.hero-footnote{margin-top:38px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:10px}.mini-orbit{color:var(--cyan);font-size:18px}.hero-visual{height:420px;position:relative;border:1px solid rgba(117,188,200,.2);border-radius:22px;background:linear-gradient(145deg,rgba(19,47,61,.94),rgba(11,25,39,.98));overflow:hidden;box-shadow:0 35px 90px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.05)}.visual-glow{position:absolute;width:380px;height:280px;left:25%;top:20%;background:radial-gradient(ellipse,rgba(65,185,185,.17),transparent 70%);filter:blur(10px)}.visual-topline{height:49px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;font:9px var(--mono);letter-spacing:.12em;color:var(--muted)}.live-label{color:var(--green);display:flex;align-items:center;gap:8px}.live-label i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}.hero-scene-wrap{position:relative;height:318px}.hero-scene{width:100%;height:100%;display:block}.scene-coord{position:absolute;font:9px var(--mono);letter-spacing:.08em;color:#7e9aa9;display:flex;flex-direction:column;gap:4px}.scene-coord b{font-weight:400;color:#e6f7f7}.coord-a{top:35px;left:8%}.coord-b{bottom:45px;right:8%;text-align:right}.scene-center{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font:9px var(--mono);letter-spacing:.12em;color:var(--cyan);white-space:nowrap}.scene-center span{display:inline-block;width:7px;height:7px;border-radius:50%;border:1px solid var(--cyan);margin-right:7px;box-shadow:0 0 14px var(--cyan)}.visual-bottom{height:52px;border-top:1px solid var(--line);display:flex;align-items:center;gap:23px;padding:0 20px;font:9px var(--mono);letter-spacing:.06em;color:var(--muted)}.visual-bottom>div{display:flex;align-items:center;gap:7px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.dot-cyan{background:var(--cyan);box-shadow:0 0 10px rgba(84,226,220,.55)}.dot-violet{background:var(--violet);box-shadow:0 0 10px rgba(167,139,250,.55)}.dot-red{background:var(--red)}.legend-dash{width:17px;height:0;border-top:1px dashed #9bb0bf}.visual-corner{width:18px;height:18px;position:absolute;border-color:var(--cyan);opacity:.6}.corner-tl{top:9px;left:9px;border-left:1px solid;border-top:1px solid}.corner-br{bottom:9px;right:9px;border-right:1px solid;border-bottom:1px solid}.hero-metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:54px;border:1px solid var(--line);border-radius:15px;background:rgba(14,30,43,.55);padding:20px 26px}.metric-item{display:flex;align-items:center;gap:14px;border-right:1px solid var(--line);padding-left:30px}.metric-item:first-child{padding-left:0}.metric-item:last-child{border:0}.metric-number{font-size:31px;line-height:1;font-weight:800;letter-spacing:-.06em;color:#e9f7f7}.metric-label{font-size:11px;color:var(--muted)}.metric-status{gap:12px}.status-ring{width:25px;height:25px;border:1px solid rgba(112,224,176,.55);border-radius:50%;position:relative}.status-ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.metric-status b,.metric-status small{display:block}.metric-status b{font-size:11px}.metric-status small{font-size:10px;color:var(--muted)}.intro-strip{padding:54px 0 65px;border-top:1px solid var(--line);display:grid;grid-template-columns:170px 1fr 80px;gap:30px;align-items:start}.strip-kicker,.strip-index{font:10px var(--mono);letter-spacing:.16em;color:var(--cyan);padding-top:10px}.strip-index{text-align:right;color:var(--muted2)}.intro-strip p{font-size:19px;line-height:1.8;color:#9fb2be;max-width:930px;margin:0}.intro-strip strong{color:#eaf4f4;font-weight:600}.mission-section,.methods-section,.architecture-section{padding:55px 0 80px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.eyebrow-number{color:var(--muted2)}h2{font-size:clamp(38px,4.3vw,54px);line-height:1.08;letter-spacing:-.06em;margin:13px 0 0}.section-heading-note{max-width:390px;color:var(--muted);font-size:12px;line-height:1.8;padding-bottom:5px}.lab-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,.75fr);gap:16px}.panel{background:linear-gradient(145deg,rgba(17,35,49,.96),rgba(12,27,40,.98));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 17px}.panel-eyebrow{font:9px var(--mono);letter-spacing:.12em;color:var(--muted2)}.tiny-separator{color:var(--cyan);padding:0 5px}.panel-head h3{font-size:17px;letter-spacing:-.03em;margin:5px 0 0}.scene-head-tags{display:flex;gap:8px}.tag{border:1px solid var(--line2);border-radius:5px;padding:5px 8px;font:8px var(--mono);letter-spacing:.08em;color:var(--muted)}.tag-green{color:var(--green);border-color:rgba(112,224,176,.2);display:flex;align-items:center;gap:7px}.tag-green i{width:5px;height:5px;box-shadow:none}.lab-canvas-wrap{margin:0 14px;position:relative;height:465px;border:1px solid rgba(111,162,184,.13);border-radius:13px;overflow:hidden;background:radial-gradient(ellipse at 50% 53%,rgba(26,79,91,.33),rgba(7,18,29,.7) 66%),#0a1925}.mission-scene{width:100%;height:100%;display:block}.canvas-axis{position:absolute;font:8px var(--mono);letter-spacing:.12em;color:#5e8392;pointer-events:none}.axis-x{bottom:14px;left:50%;transform:translateX(-50%)}.axis-y{bottom:34px;left:16px}.axis-z{top:17px;right:18px;writing-mode:vertical-rl}.canvas-hud{position:absolute;font:8px var(--mono);letter-spacing:.1em;color:#6d8c9a;display:flex;align-items:center;gap:8px;pointer-events:none}.hud-top-left{top:16px;left:16px;flex-direction:column;align-items:flex-start;gap:4px}.hud-top-left b{font-weight:400;color:#b3c9d0}.hud-top-right{top:17px;right:17px;color:var(--green)}.hud-dot{height:5px;width:5px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}.hud-bottom-left{bottom:38px;left:18px;gap:13px}.canvas-crosshair{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);font:22px var(--mono);color:rgba(84,226,220,.6);pointer-events:none}.scene-footer{padding:17px 20px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px}.scene-footer-note{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;max-width:360px;line-height:1.55}.info-icon{width:17px;height:17px;flex:0 0 auto;border:1px solid rgba(104,169,255,.5);color:var(--blue);border-radius:50%;font:11px Georgia;display:inline-flex;align-items:center;justify-content:center}.scene-footer-actions{display:flex;align-items:center;gap:15px}.text-button{background:none;border:0;color:var(--muted);font:10px var(--sans);cursor:pointer}.text-button:hover{color:var(--text)}.button-small{padding:10px 13px;font-size:10px;gap:12px}.button-outline{border:1px solid var(--line2);background:transparent;color:#c3d3dc}.button-outline:hover{background:rgba(255,255,255,.05)}.controls-panel{min-height:100%;display:flex;flex-direction:column}.control-head{padding-bottom:13px}.control-icon{width:30px;height:30px;border:1px solid var(--line2);border-radius:8px;color:var(--cyan);display:grid;place-items:center;font:15px var(--mono)}.control-scroll{padding:0 22px;flex:1}.control-group{padding:7px 0 16px}.group-title{display:flex;align-items:center;gap:10px;margin-bottom:17px}.agent-badge{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 11px var(--mono)}.badge-cyan{background:rgba(84,226,220,.1);color:var(--cyan);border:1px solid rgba(84,226,220,.25)}.badge-violet{background:rgba(167,139,250,.1);color:var(--violet);border:1px solid rgba(167,139,250,.25)}.badge-amber{background:rgba(244,189,105,.1);color:var(--amber);border:1px solid rgba(244,189,105,.25)}.group-title b,.group-title small{display:block}.group-title b{font-size:11px}.group-title small{font-size:9px;color:var(--muted2)}.group-state{margin-left:auto;font:8px var(--mono);color:var(--muted2);letter-spacing:.08em}.range-control{margin-bottom:13px}.range-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.range-label label,.select-control label{font-size:10px;color:#a9bcc7}.range-label output{font:10px var(--mono);color:var(--cyan)}input[type=range]{width:100%;height:3px;margin:0;appearance:none;background:linear-gradient(90deg,#54e2dc 0%,#426b7a 0%,#263d4a 0%);border-radius:99px;outline:none;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:#d9ffff;border:3px solid #54e2dc;border-radius:50%;box-shadow:0 0 12px rgba(84,226,220,.42)}input[type=range]::-moz-range-thumb{width:8px;height:8px;background:#d9ffff;border:3px solid #54e2dc;border-radius:50%;box-shadow:0 0 12px rgba(84,226,220,.42)}.control-divider{height:1px;background:var(--line);margin:1px 0 12px}.select-control{display:grid;gap:7px;margin-top:10px}.select-control select{height:36px;width:100%;background:#0a1824;border:1px solid var(--line2);border-radius:7px;padding:0 10px;color:#d7e4e8;font:10px var(--sans);outline:none}.control-foot{padding:15px 20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.input-note{font:8px var(--mono);letter-spacing:.06em;color:var(--muted2);display:flex;align-items:center;gap:7px}.input-note i{width:5px;height:5px;box-shadow:none}.telemetry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:15px}.telemetry-card{padding:17px 19px;min-height:150px;position:relative;overflow:hidden}.telemetry-top{display:flex;justify-content:space-between;align-items:center;font:8px var(--mono);letter-spacing:.12em;color:var(--muted2)}.telemetry-icon{font-size:18px}.cyan-icon{color:var(--cyan)}.violet-icon{color:var(--violet)}.amber-icon{color:var(--amber)}.telemetry-value{font-size:30px;font-weight:800;letter-spacing:-.06em;margin-top:12px}.telemetry-value small{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}.telemetry-caption{font-size:9px;color:var(--muted2);margin-top:0}.telemetry-bars{height:20px;display:flex;align-items:end;gap:4px;margin-top:12px}.telemetry-bars i{display:block;flex:1;height:35%;border-radius:2px 2px 0 0;background:rgba(84,226,220,.5);animation:barPulse 1.3s ease-in-out infinite alternate}.telemetry-bars i:nth-child(3n){height:80%;animation-delay:.2s}.telemetry-bars i:nth-child(3n+1){height:55%;animation-delay:.4s}.telemetry-bars i:nth-child(4n){height:100%;animation-delay:.1s}.altitude-bars{display:flex;gap:4px;height:25px;align-items:end;margin-top:9px}.altitude-bars span{flex:1;height:var(--bar);background:linear-gradient(to top,rgba(167,139,250,.2),rgba(167,139,250,.8));border-radius:2px 2px 0 0;animation:barGrow 1.4s ease-in-out infinite alternate}.altitude-bars span:nth-child(2n){animation-delay:.25s}.altitude-bars span:nth-child(3n){animation-delay:.5s}.wind-meter{height:4px;background:#233744;border-radius:9px;margin-top:14px;overflow:hidden}.wind-meter-fill{height:100%;width:27%;background:linear-gradient(90deg,var(--amber),#f4df9d);border-radius:9px;transition:width .3s}.meter-labels,.engine-foot{display:flex;justify-content:space-between;font:7px var(--mono);color:var(--muted2);margin-top:5px}.telemetry-engine{background:linear-gradient(145deg,rgba(26,44,58,.98),rgba(16,27,42,.98))}.engine-pulse{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(244,189,105,.5);animation:pulse 1.8s infinite}.engine-state{font-size:17px;font-weight:800;letter-spacing:-.04em;margin:11px 0 2px;color:#f5d39f}.engine-state-dot{display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:var(--amber);vertical-align:middle}.engine-progress{height:3px;background:#263a49;margin-top:13px;border-radius:10px;overflow:hidden}.engine-progress span{display:block;width:64%;height:100%;background:linear-gradient(90deg,var(--amber),var(--cyan));opacity:.8}.engine-foot{margin-top:7px}.methods-section{border-top:1px solid var(--line)}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.method-card{padding:25px 25px 20px;min-height:270px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}.method-card:hover{transform:translateY(-5px);border-color:rgba(84,226,220,.35)}.method-number{font:9px var(--mono);letter-spacing:.12em;color:var(--cyan)}.method-number span{color:var(--muted2);margin-left:7px}.method-symbol{height:69px;display:flex;align-items:center;gap:8px;margin:16px 0 6px}.symbol-static span{width:8px;height:8px;border:1px solid #8ca4b1;border-radius:50%;position:relative}.symbol-static span:nth-child(1)::after,.symbol-static span:nth-child(2)::after{content:"";height:1px;width:25px;background:#8ca4b1;position:absolute;left:7px;top:3px}.symbol-static span:nth-child(2){margin-left:22px}.symbol-static span:nth-child(3){margin-left:22px}.symbol-heuristic i{width:10px;height:10px;border-radius:50%;background:rgba(104,169,255,.25);border:1px solid var(--blue);position:relative}.symbol-heuristic i:nth-child(2){margin-left:12px}.symbol-heuristic i:nth-child(3){margin-left:12px}.symbol-heuristic i:nth-child(4){margin-left:12px}.symbol-heuristic i::after{content:"";position:absolute;width:22px;height:1px;left:9px;top:4px;background:var(--blue);opacity:.5}.symbol-proposed{position:relative;width:110px}.symbol-proposed span{position:absolute;border:1px solid rgba(84,226,220,.6);border-radius:50%;width:52px;height:52px;animation:orbit 6s linear infinite}.symbol-proposed span:nth-child(2){width:38px;height:38px;left:7px;top:7px;animation-direction:reverse;border-color:rgba(167,139,250,.8)}.symbol-proposed span:nth-child(3){width:9px;height:9px;left:22px;top:22px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}.symbol-proposed b{position:absolute;left:68px;color:var(--cyan);font-size:19px}.method-card h3{font-size:19px;letter-spacing:-.04em;margin:5px 0 9px}.method-card p{font-size:11px;color:var(--muted);line-height:1.8;max-width:320px;min-height:59px}.method-foot{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between}.method-pill{font:8px var(--mono);letter-spacing:.08em;color:var(--muted);border:1px solid var(--line2);border-radius:99px;padding:5px 9px}.method-arrow{color:var(--muted2)}.method-featured{border-color:rgba(84,226,220,.28);background:linear-gradient(145deg,rgba(18,46,53,.98),rgba(12,28,42,.98))}.featured-glow{position:absolute;right:-50px;top:-80px;width:200px;height:200px;background:rgba(84,226,220,.1);filter:blur(60px);pointer-events:none}.featured-pill{color:var(--green);border-color:rgba(112,224,176,.3)}.method-note{margin-top:16px;padding:14px 17px;border:1px solid rgba(104,169,255,.16);border-radius:10px;background:rgba(104,169,255,.04);display:flex;align-items:center;gap:12px}.method-note p{font-size:10px;color:var(--muted);margin:0;line-height:1.7}.method-note strong{color:#dce8ed}.architecture-section{padding-top:45px;border-top:1px solid var(--line)}.architecture-flow{display:grid;grid-template-columns:1fr 35px 1fr 35px 1fr 35px 1fr;align-items:center;padding:35px 28px;position:relative;overflow:hidden}.flow-line{position:absolute;top:68px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,rgba(84,226,220,.15),rgba(84,226,220,.55),rgba(167,139,250,.55),rgba(244,189,105,.2));z-index:0}.flow-line span{position:absolute;width:70px;height:1px;left:0;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:travel 5s linear infinite}.flow-step{position:relative;z-index:1}.flow-icon{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:21px;margin-bottom:17px;background:#142d3a;border:1px solid rgba(84,226,220,.2);color:var(--cyan);box-shadow:0 0 0 8px #10202c}.flow-blue{color:var(--blue);background:#172c40;border-color:rgba(104,169,255,.25)}.flow-violet{color:var(--violet);background:#272542;border-color:rgba(167,139,250,.25)}.flow-amber{color:var(--amber);background:#332d27;border-color:rgba(244,189,105,.25)}.flow-index{font:8px var(--mono);letter-spacing:.1em;color:var(--muted2)}.flow-step h3{font-size:14px;margin:6px 0}.flow-step p{font-size:10px;line-height:1.7;color:var(--muted);margin:0;max-width:175px}.flow-connector{color:var(--muted2);font-size:18px;text-align:center;padding-bottom:18px}.flow-pending .flow-icon{animation:softGlow 2.5s infinite}.pending-label{font:7px var(--mono);letter-spacing:.1em;color:var(--amber);display:inline-flex;align-items:center;gap:7px;margin-top:10px}.pending-label i{background:var(--amber);box-shadow:none;width:5px;height:5px}.architecture-caption{display:flex;justify-content:space-between;margin:14px 5px 0;font:8px var(--mono);letter-spacing:.12em;color:var(--muted2)}.scope-section{padding:30px 0 0}.scope-card{display:grid;grid-template-columns:1fr .9fr;gap:65px;padding:45px 48px;background:linear-gradient(120deg,rgba(17,40,53,.98),rgba(13,26,40,.98));position:relative;overflow:hidden}.scope-card::after{content:"";position:absolute;width:350px;height:350px;border:1px solid rgba(84,226,220,.08);border-radius:50%;right:-100px;top:-160px;box-shadow:0 0 0 35px rgba(84,226,220,.018),0 0 0 75px rgba(84,226,220,.014)}.scope-copy,.scope-list{position:relative;z-index:1}.scope-copy h2{font-size:43px;margin:15px 0}.scope-copy p{color:var(--muted);font-size:12px;line-height:1.9;max-width:480px}.scope-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}.scope-tags span{font:8px var(--mono);letter-spacing:.07em;color:#9db4bf;border:1px solid var(--line2);border-radius:5px;padding:7px 9px}.scope-list{align-self:center}.scope-row{display:flex;gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}.scope-row:last-child{border:0}.scope-check,.scope-cross{width:23px;height:23px;flex:0 0 auto;border:1px solid rgba(112,224,176,.3);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:12px}.scope-cross{color:var(--muted2);border-color:var(--line2)}.scope-row b,.scope-row small{display:block}.scope-row b{font-size:11px}.scope-row small{font-size:10px;color:var(--muted);line-height:1.7;margin-top:4px}.project-footer{display:flex;align-items:center;justify-content:space-between;padding:33px 2px 44px}.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand b{font-size:13px}.project-footer p{font-size:9px;color:var(--muted2);line-height:1.8;margin:0}.back-top{appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:8px 0;font:8px var(--mono);letter-spacing:.12em;color:var(--muted);text-decoration:none;cursor:pointer;transition:color .2s,transform .2s}.back-top:hover{color:var(--cyan);transform:translateY(-2px)}.back-top:focus-visible{outline:2px solid var(--cyan);outline-offset:5px;border-radius:3px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d5fbf4;color:#0b292c;border-radius:9px;padding:11px 17px;font-size:11px;font-weight:800;box-shadow:0 12px 45px rgba(0,0,0,.3);transition:.3s;z-index:40}.toast.show{opacity:1;transform:translate(-50%,0)}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}.delay-one{transition-delay:.12s}.delay-two{transition-delay:.23s}
@@ -322,293 +322,111 @@
   </style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="COORDINATE home">
-      <span class="brand-mark"><span></span><span></span><span></span></span>
-      <span class="brand-name">COORDINATE<span class="brand-dot">.</span></span>
-      <span class="brand-divider"></span><span class="brand-sub">UAV–UGV MISSION LAB</span>
-    </a>
-    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" id="mainNav">
-      <a class="nav-link active" href="#overview">Overview</a>
-      <a class="nav-link" href="#mission-lab">Mission lab</a>
-      <a class="nav-link" href="#decision">Decision logic</a>
-      <a class="nav-link" href="#architecture">Architecture</a>
-      <a class="nav-link" href="#scope">Scope</a>
-    </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
-      <span class="theme-toggle-icon" aria-hidden="true">☼</span>
-      <span class="theme-toggle-label">LIGHT</span>
-    </button>
-    <a class="header-cta" href="#mission-lab">Open mission lab <span>↗</span></a>
-  </header>
-
-  <main>
-    <section class="hero section-shell" id="overview">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse-dot"></span> RESEARCH PROTOTYPE <span class="eyebrow-line"></span> MIS411</div>
-        <h1>Meet at the<br><span class="gradient-text">right service bay.</span></h1>
-        <p class="hero-lead">A simulation-based decision support system for coordinating one agricultural ground vehicle and one UAV during a stationary battery-swap rendezvous.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#mission-lab">Explore mission lab <span>↘</span></a>
-          <a class="button button-quiet" href="#decision"><span class="play-icon">▷</span> How decisions are made</a>
-        </div>
-        <div class="hero-footnote"><span class="mini-orbit">✳</span> Human-in-the-loop planning. No autonomous vehicle control.</div>
-      </div>
-      <div class="hero-visual reveal delay-one">
-        <div class="visual-glow"></div>
-        <div class="visual-topline"><span>2.5D FIELD / BATTERY-SWAP SCENARIO</span><span class="live-label"><i></i> SIMULATED</span></div>
-        <div class="hero-scene-wrap">
-          <canvas id="heroScene" class="hero-scene" aria-label="Decorative 2.5D field illustration with one ground vehicle, one UAV and a service bay"></canvas>
-          <div class="scene-coord coord-a">UGV / 01 <b>GROUND · Z 0</b></div>
-          <div class="scene-coord coord-b">UAV / 01 <b>CRUISE · Z 30 M</b></div>
-          <div class="scene-center"><span></span> APPROVED SERVICE BAY</div>
-        </div>
-        <div class="visual-bottom"><div><span class="legend-dot dot-green"></span> UGV / GROUND</div><div><span class="legend-dot dot-cyan"></span> UAV / 30 M</div><div><span class="legend-dash"></span> ROUTE PREVIEW</div></div>
-        <div class="visual-corner corner-tl"></div><div class="visual-corner corner-br"></div>
-      </div>
-      <div class="hero-metrics reveal delay-two">
-        <div class="metric-item"><span class="metric-number">01 + 01</span><span class="metric-label">UGV and UAV</span></div>
-        <div class="metric-item"><span class="metric-number">2.5D</span><span class="metric-label">ground + fixed aerial layer</span></div>
-        <div class="metric-item"><span class="metric-number">30<span class="unit-small">m</span></span><span class="metric-label">UAV cruise altitude</span></div>
-        <div class="metric-item metric-status"><span class="status-ring"></span><span><b>Battery-swap mission</b><small>Stationary service event</small></span></div>
-      </div>
-    </section>
-
-    <section class="intro-strip section-shell reveal">
-      <div class="strip-kicker">THE OPERATION</div>
-      <p>The UAV performs an agricultural spraying mission. When its battery becomes low, it requests a rendezvous with a mobile UGV carrying one compatible, fully charged spare battery. <strong>COORDINATE compares approved service bays and explains the operational trade-offs to the farm manager.</strong></p>
-      <div class="strip-index">01 / 04</div>
-    </section>
-
-    <section class="mission-section section-shell" id="mission-lab">
-      <div class="section-heading reveal">
-        <div><div class="eyebrow"><span class="eyebrow-number">01</span> INTERACTIVE ENVIRONMENT</div><h2>Battery-swap <span class="gradient-text">mission lab.</span></h2></div>
-        <div class="section-heading-note">Explore the revised 2.5D scope: one ground vehicle on z = 0 and one UAV at a fixed 30 m cruise layer. Select an approved service bay and preview the stationary handover.</div>
-      </div>
-
-      <div class="lab-status-row reveal">
-        <div class="lab-status"><i></i><span>REFERENCE SCENARIO LOADED</span></div>
-        <div class="lab-meta"><span>FIELD <b>2.0 × 2.0 KM</b></span><span>GRID <b>100 × 100</b></span><span>SERVICE <b>10 MIN</b></span></div>
-      </div>
-
-      <div class="lab-layout">
-        <div class="scene-panel panel reveal">
-          <div class="panel-head">
-            <div><div class="panel-eyebrow">FIELD SIMULATION <span class="tiny-separator">/</span> 2.5D COORDINATE VIEW</div><h3>Ground and aerial operating layers</h3></div>
-            <div class="scene-head-tags"><span class="tag tag-green"><i></i> 2.5D MODEL</span><span class="tag">FIXED Z = 30 M</span></div>
-          </div>
-          <div class="lab-canvas-wrap">
-            <canvas id="missionScene" class="mission-scene" aria-label="2.5D field map with UGV route, UAV route, service bays and vehicle-specific restricted areas"></canvas>
-            <div class="canvas-hud hud-top-left"><span>SCENE 001</span><b>2.00 × 2.00 KM</b></div>
-            <div class="canvas-hud hud-top-right"><span class="hud-dot"></span><span id="sceneState">READY FOR PREVIEW</span></div>
-            <div class="canvas-hud hud-bottom-left"><span class="legend-dot dot-green"></span> UGV / Z0 <span class="legend-dot dot-cyan"></span> UAV / Z30 <span class="legend-dot dot-red"></span> RESTRICTED ZONE</div>
-            <div class="map-scale">N ↑ <span>GRID CELL 20 M</span></div>
-          </div>
-          <div class="scene-footer">
-            <div class="scene-footer-note"><span class="info-icon">i</span><span>Visual preview only. The Python route and optimization engine is not connected in this build.</span></div>
-            <div class="scene-footer-actions"><button class="text-button" id="resetScene">↺ Reset view</button><button class="button button-primary button-small" id="runPreview">Preview battery swap <span>▷</span></button></div>
-          </div>
-          <div class="mission-timeline" aria-live="polite">
-            <div class="timeline-head"><span>MISSION SEQUENCE</span><b id="missionStage">Awaiting preview</b></div>
-            <div class="timeline-track"><span id="timelineFill"></span></div>
-            <div class="timeline-steps"><span data-step="0" class="current">Approach</span><span data-step="1">Rendezvous</span><span data-step="2">Land</span><span data-step="3">Battery swap</span><span data-step="4">Complete</span></div>
-          </div>
-        </div>
-
-        <aside class="controls-panel panel reveal delay-one">
-          <div class="panel-head control-head"><div><div class="panel-eyebrow">SCENARIO INPUTS</div><h3>Mission parameters</h3></div><span class="control-icon">⌘</span></div>
-          <div class="control-scroll">
-            <div class="control-group">
-              <div class="group-title"><span class="agent-badge badge-green">G</span><div><b>Ground vehicle / UGV</b><small>Mobile battery carrier · z = 0</small></div><span class="group-state">01 / GROUND</span></div>
-              <div class="two-inputs">
-                <div class="number-control"><label for="ugvX">Start X <small>km</small></label><input id="ugvX" type="number" min="0" max="2" step="0.02" value="0.20"></div>
-                <div class="number-control"><label for="ugvY">Start Y <small>km</small></label><input id="ugvY" type="number" min="0" max="2" step="0.02" value="1.60"></div>
-              </div>
-              <div class="range-control"><div class="range-label"><label for="ugvSpeed">Ground speed</label><output id="ugvSpeedValue">4.0 km/h</output></div><input id="ugvSpeed" type="range" min="3" max="5" value="4" step="0.1"></div>
-              <div class="micro-note">Planned line endpoint: <b>(1.80, 1.60) km</b> · orthogonal movement</div>
-              <label class="toggle-row"><span><b>Compatible spare battery</b><small>One fully charged battery carried by UGV</small></span><input id="spareBattery" type="checkbox" checked><i></i></label>
-            </div>
-            <div class="control-divider"></div>
-            <div class="control-group">
-              <div class="group-title"><span class="agent-badge badge-cyan">A</span><div><b>Aerial vehicle / UAV</b><small>Spraying drone · fixed cruise layer</small></div><span class="group-state">01 / AIR</span></div>
-              <div class="two-inputs">
-                <div class="number-control"><label for="uavX">Start X <small>km</small></label><input id="uavX" type="number" min="0" max="2" step="0.02" value="1.60"></div>
-                <div class="number-control"><label for="uavY">Start Y <small>km</small></label><input id="uavY" type="number" min="0" max="2" step="0.02" value="0.20"></div>
-              </div>
-              <div class="fixed-altitude"><span>CRUISE ALTITUDE</span><b>30 m</b><small>Fixed in the 2.5D model</small></div>
-              <div class="range-control"><div class="range-label"><label for="uavNominal">Nominal airspeed</label><output id="uavNominalValue">15.0 km/h</output></div><input id="uavNominal" type="range" min="8" max="20" value="15" step="0.1"></div>
-              <div class="speed-bounds"><span>Optimization bounds</span><b>8.0 – 20.0 km/h</b></div>
-              <div class="range-control"><div class="range-label"><label for="batteryInit">Initial battery</label><output id="batteryInitValue">70%</output></div><input id="batteryInit" type="range" min="45" max="100" value="70" step="1"></div>
-              <div class="range-control"><div class="range-label"><label for="batteryReserve">Minimum landing reserve</label><output id="batteryReserveValue">20%</output></div><input id="batteryReserve" type="range" min="10" max="40" value="20" step="1"></div>
-            </div>
-            <div class="control-divider"></div>
-            <div class="control-group">
-              <div class="group-title"><span class="agent-badge badge-amber">↗</span><div><b>Field & environment</b><small>Controlled scenario assumptions</small></div></div>
-              <div class="range-control"><div class="range-label"><label for="windSpeed">Constant wind speed</label><output id="windSpeedValue">4.0 km/h</output></div><input id="windSpeed" type="range" min="0" max="9" value="4" step="0.1"></div>
-              <div class="range-control"><div class="range-label"><label for="windAngle">Wind direction</label><output id="windAngleValue">000° · East</output></div><input id="windAngle" type="range" min="0" max="359" value="0" step="1"></div>
-              <div class="range-control"><div class="range-label"><label for="clearance">Safety clearance</label><output id="clearanceValue">40 m</output></div><input id="clearance" type="range" min="20" max="80" value="40" step="5"></div>
-              <div class="two-inputs">
-                <div class="number-control"><label for="timeWindow">Time window <small>min</small></label><input id="timeWindow" type="number" min="15" max="60" step="1" value="30"></div>
-                <div class="number-control"><label for="serviceDuration">Swap duration <small>min</small></label><input id="serviceDuration" type="number" min="5" max="30" step="1" value="10"></div>
-              </div>
-            </div>
-          </div>
-          <div class="control-foot"><span class="input-note"><i></i> USER INPUTS · NO LIVE SENSORS</span><button class="button button-outline button-small" id="restoreInputs">Load report defaults</button></div>
-        </aside>
-      </div>
-
-      <div class="lab-lower-grid reveal">
-        <section class="panel candidate-panel">
-          <div class="panel-head"><div><div class="panel-eyebrow">APPROVED SERVICE LOCATIONS</div><h3>Candidate meeting bays</h3></div><span class="tag">3 REPORT EXAMPLE NODES</span></div>
-          <div class="candidate-list" id="candidateList">
-            <button class="candidate-card selected" data-candidate="M1"><span class="candidate-rank">01</span><span class="candidate-main"><b>M1 <small>(0.40, 1.60)</small></b><em>Recommended in worked example</em></span><span class="candidate-status status-recommended">RANK 1</span></button>
-            <button class="candidate-card" data-candidate="M2"><span class="candidate-rank">02</span><span class="candidate-main"><b>M2 <small>(0.80, 1.60)</small></b><em>Feasible alternative in worked example</em></span><span class="candidate-status status-feasible">RANK 2</span></button>
-            <button class="candidate-card" data-candidate="M3"><span class="candidate-rank">03</span><span class="candidate-main"><b>M3 <small>(1.60, 1.60)</small></b><em>Fails the reference time window</em></span><span class="candidate-status status-blocked">INFEASIBLE</span></button>
-          </div>
-          <div class="reference-note"><span class="info-icon">i</span><span>These candidate statuses and numerical values are transcribed from the report’s worked example (§3.7). They are reference results, not recalculated when the inputs above change.</span></div>
-        </section>
-
-        <section class="panel selected-panel">
-          <div class="panel-head"><div><div class="panel-eyebrow">WORKED EXAMPLE / SECTION 3.7</div><h3 id="selectedTitle">M1 · Recommended option</h3></div><span class="tag tag-green" id="selectedStatus">FEASIBLE</span></div>
-          <div class="selected-metrics" id="selectedMetrics">
-            <div><span>OPTIMAL UAV SPEED</span><b>20.00 <small>km/h</small></b></div>
-            <div><span>TOTAL MISSION TIME</span><b>0.276 <small>h</small></b></div>
-            <div><span>UGV WAIT</span><b>3.5 <small>min</small></b></div>
-            <div><span>FUEL PROXY</span><b>0.117 <small>L*</small></b></div>
-            <div><span>UAV BATTERY USED</span><b>42.23 <small>%</small></b></div>
-            <div><span>OBJECTIVE SCORE J</span><b>0.399</b></div>
-          </div>
-          <div class="selected-explanation" id="selectedExplanation">The proposed method increases UAV speed against the headwind to reach M1 sooner, while keeping battery use within the available 50% budget.</div>
-          <div class="reference-warning">REPORT REFERENCE · NOT A LIVE OPTIMIZER RESPONSE</div>
-        </section>
-      </div>
-
-      <div class="comparison-panel panel reveal">
-        <div class="panel-head"><div><div class="panel-eyebrow">THREE-STRATEGY REFERENCE</div><h3>How the methods differ in the worked example</h3></div><span class="tag">SAME SCENARIO INPUTS</span></div>
-        <div class="strategy-table-wrap">
-          <table class="strategy-table">
-            <thead><tr><th>Strategy</th><th>Selection rule</th><th>Worked-example outcome</th></tr></thead>
-            <tbody>
-              <tr><td><b>Static baseline</b><small>Strategy A</small></td><td>Central service bay M2 at nominal UAV speed (15 km/h).</td><td><span class="table-badge badge-fail">Infeasible</span><small>Battery use 51.30% exceeds the 50% available budget.</small></td></tr>
-              <tr><td><b>Dynamic heuristic</b><small>Strategy B</small></td><td>Shortest total geometric distance at nominal UAV speed (15 km/h).</td><td><span class="table-badge badge-fail">M1 infeasible</span><small>Battery use 50.72% exceeds the 50% available budget.</small></td></tr>
-              <tr class="proposed-row"><td><b>Proposed DSS</b><small>Strategy C</small></td><td>Searches UAV speed within bounds for each candidate, then ranks feasible options by normalized quadratic score J.</td><td><span class="table-badge badge-win">M1 · Rank 1</span><small>20.00 km/h; 42.23% battery use; J = 0.399.</small></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <section class="decision-panel panel reveal" id="decision-review">
-        <div class="panel-head"><div><div class="panel-eyebrow">HUMAN-IN-THE-LOOP CONTROL</div><h3>Manager decision & run record</h3></div><span class="tag">SESSION LOG</span></div>
-        <div class="decision-body">
-          <div class="decision-context"><span class="decision-context-icon">◎</span><div><b id="decisionContextTitle">Recommendation ready for review · M1</b><small id="decisionContextText">The farm operations manager retains final authority. Review the reference option, select an alternative to override, or reject the recommendation.</small></div></div>
-          <label class="rationale-label" for="decisionRationale">Decision rationale <span>OPTIONAL</span></label>
-          <textarea id="decisionRationale" rows="2" placeholder="e.g. Approve because the UAV remains above its minimum battery reserve."></textarea>
-          <div class="decision-actions">
-            <button class="button button-primary button-small" id="approveDecision">Approve recommendation</button>
-            <button class="button button-outline button-small" id="overrideDecision">Override with selected bay</button>
-            <button class="button button-danger button-small" id="rejectDecision">Reject recommendation</button>
-          </div>
-          <div class="decision-log-head"><b>Recent decision records</b><span>IN-MEMORY · CURRENT BROWSER SESSION</span></div>
-          <div class="decision-log" id="decisionLog"><div class="empty-log">No manager decision recorded in this session yet.</div></div>
-        </div>
-        <div class="reference-note decision-note"><span class="info-icon">i</span><span>Actions demonstrate the interface workflow only. Records are held in this browser session; persistent audit storage will be provided by the backend integration.</span></div>
-      </section>
-
-      <div class="custom-state" id="customState" hidden><span class="info-icon">!</span><span><b>Custom visual inputs detected.</b> The worked-example results remain unchanged and must not be interpreted as results for your edited scenario. Re-load report defaults to restore the documented reference case.</span></div>
-    </section>
-
-    <section class="methods-section section-shell" id="decision">
-      <div class="section-heading reveal">
-        <div><div class="eyebrow"><span class="eyebrow-number">02</span> DECISION FRAMEWORK</div><h2>Three ways to<br><span class="gradient-text">coordinate.</span></h2></div>
-        <div class="section-heading-note">The revised model compares the strategies using the same field, resources, constraints and scenario inputs.</div>
-      </div>
-      <div class="method-grid">
-        <article class="method-card panel reveal"><div class="method-number">01 <span>BASELINE</span></div><div class="method-symbol symbol-static"><span></span><span></span><span></span></div><h3>Static method</h3><p>Uses the central approved service bay and nominal UAV speed. It does not adapt the meeting choice to wind, obstacle or resource conditions.</p><div class="method-foot"><span class="method-pill">Fixed reference</span><span class="method-arrow">↗</span></div></article>
-        <article class="method-card panel reveal delay-one"><div class="method-number">02 <span>GREEDY</span></div><div class="method-symbol symbol-heuristic"><i></i><i></i><i></i><i></i></div><h3>Dynamic heuristic</h3><p>At nominal speed, selects the feasible candidate with the shortest combined UGV and UAV geometric travel distance. It does not optimize waiting cost globally.</p><div class="method-foot"><span class="method-pill">Distance-first</span><span class="method-arrow">↗</span></div></article>
-        <article class="method-card method-featured panel reveal delay-two"><div class="featured-glow"></div><div class="method-number">03 <span>PROPOSED DSS</span></div><div class="method-symbol symbol-proposed"><span></span><span></span><span></span><b>✳</b></div><h3>Proposed optimization</h3><p>Plans vehicle-specific routes, searches a continuous UAV cruise speed for each candidate, removes infeasible options, and ranks the remaining alternatives by the normalized compromise score.</p><div class="method-foot"><span class="method-pill featured-pill">Model defined · API pending</span><span class="method-arrow">↗</span></div></article>
-      </div>
-      <div class="method-note"><span class="info-icon">i</span><p><strong>Implementation boundary:</strong> This lab visualizes the report’s reference case and strategy definitions. It does not execute A*, bounded speed search or the Python objective function in the browser. Those calculations must come from the validated Python engine when the API is integrated.</p></div>
-    </section>
-
-    <section class="architecture-section section-shell" id="architecture">
-      <div class="section-heading reveal">
-        <div><div class="eyebrow"><span class="eyebrow-number">03</span> SYSTEM DESIGN</div><h2>From mission inputs<br><span class="gradient-text">to reviewed decisions.</span></h2></div>
-        <div class="section-heading-note">A three-layer design separates the web interface, request validation and Python simulation/decision engine.</div>
-      </div>
-      <div class="architecture-stack panel reveal">
-        <div class="stack-layer layer-ui"><div class="stack-head"><span>01</span><b>Web interface / Frontend</b><small>Scenario setup · 2.5D field · decision review</small></div><div class="stack-modules"><span>Scenario configuration</span><span>2.5D simulation view</span><span>Decision review & control</span></div></div>
-        <div class="stack-connector"><span>JSON scenario & decision request ↓</span></div>
-        <div class="stack-layer layer-api"><div class="stack-head"><span>02</span><b>API & input validation / FastAPI</b><small>Request routing · data types · units · constraints</small></div><div class="stack-modules"><span>Request router</span><span>Input validator</span></div></div>
-        <div class="stack-connector"><span>Validated parameters ↓ · JSON recommendations & run record ↑</span></div>
-        <div class="stack-layer layer-engine"><div class="stack-head"><span>03</span><b>Simulation & decision engine / Python</b><small>Deterministic, reproducible scenario evaluation</small></div><div class="stack-modules"><span>Field & feasibility evaluator</span><span>Candidate route & ETA calculator</span><span>Multi-method comparison & ranking</span><span>Decision & run recorder</span></div></div>
-        <div class="engine-pending"><i></i> BACKEND CONNECTION / PENDING IN THIS FRONTEND BUILD</div>
-      </div>
-      <div class="architecture-caption"><span>SHARED API DATA CONTRACT</span><span>UNIT-AWARE INPUT VALIDATION</span><span>HUMAN AUTHORIZATION</span><span>AUDITABLE RUN HISTORY</span></div>
-    </section>
-
-    <section class="scope-section section-shell" id="scope">
-      <div class="scope-card panel reveal">
-        <div class="scope-copy"><div class="eyebrow"><span class="eyebrow-number">04</span> PROJECT BOUNDARIES</div><h2>Built to recommend.<br><span class="gradient-text">Not to take control.</span></h2><p>COORDINATE is a simulation-based decision support prototype. It recommends and explains a feasible stationary battery-swap rendezvous; the farm operations manager retains final decision authority.</p><div class="scope-tags"><span>1 UGV + 1 UAV</span><span>2.5D field</span><span>Fixed 30 m cruise</span><span>Human-in-the-loop</span></div></div>
-        <div class="scope-list">
-          <div class="scope-row"><span class="scope-check">✓</span><div><b>Included in the revised scope</b><small>One UGV, one UAV, one compatible spare battery, approved service bays, candidate evaluation and three-method comparison.</small></div></div>
-          <div class="scope-row"><span class="scope-check">✓</span><div><b>Stationary battery-swap event</b><small>The UAV lands at z = 0. Battery replacement is represented as a fixed-duration service event; robotic battery handling is not simulated.</small></div></div>
-          <div class="scope-row scope-excluded"><span class="scope-cross">—</span><div><b>Outside the core scope</b><small>Multiple vehicles, full 3D flight dynamics, live GPS/sensors, real-vehicle control, autonomous battery handling and physical field trials.</small></div></div>
-        </div>
-      </div>
-      <div class="project-footer reveal"><div class="footer-brand"><span class="brand-mark"><span></span><span></span><span></span></span><b>COORDINATE<span class="brand-dot">.</span></b></div><p>Simulation-based UAV–UGV rendezvous decision support<br>Department of Management Information Systems · İzmir Bakırçay University</p><button type="button" class="back-top" id="backToTop" aria-label="Scroll back to the top of the page">BACK TO TOP ↑</button></div>
-    </section>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<header class="site-header" id="top">
+<a aria-label="COORDINATE home" class="brand" href="#top">
+<span class="brand-mark"><span></span><span></span><span></span></span>
+<span class="brand-name">COORDINATE<span class="brand-dot">.</span></span>
+<span class="brand-divider"></span><span class="brand-sub">UAV–UGV MISSION LAB</span>
+</a>
+<button aria-expanded="false" aria-label="Open navigation" class="mobile-menu" id="mobileMenu"><span></span><span></span></button>
+<nav class="main-nav" id="mainNav">
+<a class="nav-link active" href="#overview">Overview</a>
+<a class="nav-link" href="lab.html">Mission lab</a>
+<a class="nav-link" href="#decision">Decision logic</a>
+<a class="nav-link" href="#architecture">Architecture</a>
+<a class="nav-link" href="#scope">Scope</a>
+</nav>
+<button aria-label="Switch to light mode" aria-pressed="false" class="theme-toggle" id="themeToggle" title="Switch to light mode" type="button">
+<span aria-hidden="true" class="theme-toggle-icon">☼</span>
+<span class="theme-toggle-label">LIGHT</span>
+</button>
+<a class="header-cta" href="lab.html">Open mission lab <span>↗</span></a>
+</header>
+<main>
+<section class="hero section-shell" id="overview">
+<div class="hero-copy reveal">
+<div class="eyebrow"><span class="pulse-dot"></span> RESEARCH PROTOTYPE <span class="eyebrow-line"></span> MIS411</div>
+<h1>Meet at the<br/><span class="gradient-text">right service bay.</span></h1>
+<p class="hero-lead">A simulation-based decision support system for coordinating one agricultural ground vehicle and one UAV during a stationary battery-swap rendezvous.</p>
+<div class="hero-actions">
+<a class="button button-primary" href="lab.html">Explore mission lab <span>↘</span></a>
+<a class="button button-quiet" href="#decision"><span class="play-icon">▷</span> How decisions are made</a>
+</div>
+<div class="hero-footnote"><span class="mini-orbit">✳</span> Human-in-the-loop planning. No autonomous vehicle control.</div>
+</div>
+<div class="hero-visual reveal delay-one">
+<div class="visual-glow"></div>
+<div class="visual-topline"><span>2.5D FIELD / BATTERY-SWAP SCENARIO</span><span class="live-label"><i></i> SIMULATED</span></div>
+<div class="hero-scene-wrap">
+<canvas aria-label="Decorative 2.5D field illustration with one ground vehicle, one UAV and a service bay" class="hero-scene" id="heroScene"></canvas>
+<div class="scene-coord coord-a">UGV / 01 <b>GROUND · Z 0</b></div>
+<div class="scene-coord coord-b">UAV / 01 <b>CRUISE · Z 30 M</b></div>
+<div class="scene-center"><span></span> APPROVED SERVICE BAY</div>
+</div>
+<div class="visual-bottom"><div><span class="legend-dot dot-green"></span> UGV / GROUND</div><div><span class="legend-dot dot-cyan"></span> UAV / 30 M</div><div><span class="legend-dash"></span> ROUTE PREVIEW</div></div>
+<div class="visual-corner corner-tl"></div><div class="visual-corner corner-br"></div>
+</div>
+<div class="hero-metrics reveal delay-two">
+<div class="metric-item"><span class="metric-number">01 + 01</span><span class="metric-label">UGV and UAV</span></div>
+<div class="metric-item"><span class="metric-number">2.5D</span><span class="metric-label">ground + fixed aerial layer</span></div>
+<div class="metric-item"><span class="metric-number">30<span class="unit-small">m</span></span><span class="metric-label">UAV cruise altitude</span></div>
+<div class="metric-item metric-status"><span class="status-ring"></span><span><b>Battery-swap mission</b><small>Stationary service event</small></span></div>
+</div>
+</section>
+<section class="intro-strip section-shell reveal">
+<div class="strip-kicker">THE OPERATION</div>
+<p>The UAV performs an agricultural spraying mission. When its battery becomes low, it requests a rendezvous with a mobile UGV carrying one compatible, fully charged spare battery. <strong>COORDINATE compares approved service bays and explains the operational trade-offs to the farm manager.</strong></p>
+<div class="strip-index">01 / 04</div>
+</section>
+<section class="methods-section section-shell" id="decision">
+<div class="section-heading reveal">
+<div><div class="eyebrow"><span class="eyebrow-number">02</span> DECISION FRAMEWORK</div><h2>Three ways to<br/><span class="gradient-text">coordinate.</span></h2></div>
+<div class="section-heading-note">The revised model compares the strategies using the same field, resources, constraints and scenario inputs.</div>
+</div>
+<div class="method-grid">
+<article class="method-card panel reveal"><div class="method-number">01 <span>BASELINE</span></div><div class="method-symbol symbol-static"><span></span><span></span><span></span></div><h3>Static method</h3><p>Uses the central approved service bay and nominal UAV speed. It does not adapt the meeting choice to wind, obstacle or resource conditions.</p><div class="method-foot"><span class="method-pill">Fixed reference</span><span class="method-arrow">↗</span></div></article>
+<article class="method-card panel reveal delay-one"><div class="method-number">02 <span>GREEDY</span></div><div class="method-symbol symbol-heuristic"><i></i><i></i><i></i><i></i></div><h3>Dynamic heuristic</h3><p>At nominal speed, selects the feasible candidate with the shortest combined UGV and UAV geometric travel distance. It does not optimize waiting cost globally.</p><div class="method-foot"><span class="method-pill">Distance-first</span><span class="method-arrow">↗</span></div></article>
+<article class="method-card method-featured panel reveal delay-two"><div class="featured-glow"></div><div class="method-number">03 <span>PROPOSED DSS</span></div><div class="method-symbol symbol-proposed"><span></span><span></span><span></span><b>✳</b></div><h3>Proposed optimization</h3><p>Plans vehicle-specific routes, searches a continuous UAV cruise speed for each candidate, removes infeasible options, and ranks the remaining alternatives by the normalized compromise score.</p><div class="method-foot"><span class="method-pill featured-pill">Model defined · API pending</span><span class="method-arrow">↗</span></div></article>
+</div>
+<div class="method-note"><span class="info-icon">i</span><p><strong>Implementation boundary:</strong> This lab visualizes the report’s reference case and strategy definitions. It does not execute A*, bounded speed search or the Python objective function in the browser. Those calculations must come from the validated Python engine when the API is integrated.</p></div>
+</section>
+<section class="architecture-section section-shell" id="architecture">
+<div class="section-heading reveal">
+<div><div class="eyebrow"><span class="eyebrow-number">03</span> SYSTEM DESIGN</div><h2>From mission inputs<br/><span class="gradient-text">to reviewed decisions.</span></h2></div>
+<div class="section-heading-note">A three-layer design separates the web interface, request validation and Python simulation/decision engine.</div>
+</div>
+<div class="architecture-stack panel reveal">
+<div class="stack-layer layer-ui"><div class="stack-head"><span>01</span><b>Web interface / Frontend</b><small>Scenario setup · 2.5D field · decision review</small></div><div class="stack-modules"><span>Scenario configuration</span><span>2.5D simulation view</span><span>Decision review &amp; control</span></div></div>
+<div class="stack-connector"><span>JSON scenario &amp; decision request ↓</span></div>
+<div class="stack-layer layer-api"><div class="stack-head"><span>02</span><b>API &amp; input validation / FastAPI</b><small>Request routing · data types · units · constraints</small></div><div class="stack-modules"><span>Request router</span><span>Input validator</span></div></div>
+<div class="stack-connector"><span>Validated parameters ↓ · JSON recommendations &amp; run record ↑</span></div>
+<div class="stack-layer layer-engine"><div class="stack-head"><span>03</span><b>Simulation &amp; decision engine / Python</b><small>Deterministic, reproducible scenario evaluation</small></div><div class="stack-modules"><span>Field &amp; feasibility evaluator</span><span>Candidate route &amp; ETA calculator</span><span>Multi-method comparison &amp; ranking</span><span>Decision &amp; run recorder</span></div></div>
+<div class="engine-pending"><i></i> BACKEND CONNECTION / PENDING IN THIS FRONTEND BUILD</div>
+</div>
+<div class="architecture-caption"><span>SHARED API DATA CONTRACT</span><span>UNIT-AWARE INPUT VALIDATION</span><span>HUMAN AUTHORIZATION</span><span>AUDITABLE RUN HISTORY</span></div>
+</section>
+<section class="scope-section section-shell" id="scope">
+<div class="scope-card panel reveal">
+<div class="scope-copy"><div class="eyebrow"><span class="eyebrow-number">04</span> PROJECT BOUNDARIES</div><h2>Built to recommend.<br/><span class="gradient-text">Not to take control.</span></h2><p>COORDINATE is a simulation-based decision support prototype. It recommends and explains a feasible stationary battery-swap rendezvous; the farm operations manager retains final decision authority.</p><div class="scope-tags"><span>1 UGV + 1 UAV</span><span>2.5D field</span><span>Fixed 30 m cruise</span><span>Human-in-the-loop</span></div></div>
+<div class="scope-list">
+<div class="scope-row"><span class="scope-check">✓</span><div><b>Included in the revised scope</b><small>One UGV, one UAV, one compatible spare battery, approved service bays, candidate evaluation and three-method comparison.</small></div></div>
+<div class="scope-row"><span class="scope-check">✓</span><div><b>Stationary battery-swap event</b><small>The UAV lands at z = 0. Battery replacement is represented as a fixed-duration service event; robotic battery handling is not simulated.</small></div></div>
+<div class="scope-row scope-excluded"><span class="scope-cross">—</span><div><b>Outside the core scope</b><small>Multiple vehicles, full 3D flight dynamics, live GPS/sensors, real-vehicle control, autonomous battery handling and physical field trials.</small></div></div>
+</div>
+</div>
+<div class="project-footer reveal"><div class="footer-brand"><span class="brand-mark"><span></span><span></span><span></span></span><b>COORDINATE<span class="brand-dot">.</span></b></div><p>Simulation-based UAV–UGV rendezvous decision support<br/>Department of Management Information Systems · İzmir Bakırçay University</p><button aria-label="Scroll back to the top of the page" class="back-top" id="backToTop" type="button">BACK TO TOP ↑</button></div>
+</section>
+</main>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const defaults = {
-    ugvX: 0.20, ugvY: 1.60, ugvSpeed: 4.0,
-    uavX: 1.60, uavY: 0.20, uavNominal: 15.0,
-    batteryInit: 70, batteryReserve: 20, spareBattery: true,
-    windSpeed: 4.0, windAngle: 0, clearance: 40,
-    timeWindow: 30, serviceDuration: 10
-  };
-
-  // Numerical values below are the report's worked example (Section 3.7).
-  // They are displayed as reference data and are NOT recalculated by this frontend.
-  const candidates = {
-    M1: {
-      label: 'M1 · Recommended option', status: 'FEASIBLE', statusClass: 'tag-green',
-      point: [0.40, 1.60], speed: '20.00', tUGV: '0.050', tUAV: '0.109', total: '0.276', wait: '3.5', waitResource: 'UGV',
-      fuel: '0.117', battery: '42.23', score: '0.399', rank: 'RANK 1', feasible: true,
-      explanation: 'The proposed method increases UAV speed against the headwind to reach M1 sooner. The UGV waits for 3.5 minutes, while the UAV battery use remains within the available 50% budget.'
-    },
-    M2: {
-      label: 'M2 · Feasible alternative', status: 'FEASIBLE', statusClass: 'tag-green',
-      point: [0.80, 1.60], speed: '13.54', tUGV: '0.150', tUAV: '0.150', total: '0.317', wait: '0.0', waitResource: 'None',
-      fuel: '0.210', battery: '47.80', score: '0.529', rank: 'RANK 2', feasible: true,
-      explanation: 'The optimized UAV speed synchronizes the two arrivals at M2. Hover waiting is eliminated, but the total compromise score is higher than the M1 recommendation.'
-    },
-    M3: {
-      label: 'M3 · Infeasible option', status: 'INFEASIBLE', statusClass: 'tag-red',
-      point: [1.60, 1.60], speed: '15.00*', tUGV: '0.350', tUAV: '0.093', total: '0.517+', wait: '15.4', waitResource: 'UAV',
-      fuel: '0.490', battery: '138.79', score: '—', rank: 'NO FEASIBLE', feasible: false,
-      explanation: 'M3 cannot satisfy the 30-minute mission time window in the worked example. At nominal speed, the UAV also exceeds the available battery budget. The system must not recommend this point.'
-    }
-  };
-
-  let selectedCandidate = 'M1';
-  let customInputs = false;
-  let isAnimating = false;
-  let animationStart = 0;
-  let animationFrame = 0;
-  let previewProgress = 0;
-  let toastTimer;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Persist the visitor's appearance preference. Dark remains the default visual identity,
-  // while the first visit follows the operating-system preference when available.
   const themeToggle = $('themeToggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+
   function applyTheme(theme, persist = true) {
     const next = theme === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
@@ -623,98 +441,20 @@
       if (label) label.textContent = next === 'dark' ? 'LIGHT' : 'DARK';
     }
     if (themeMeta) themeMeta.setAttribute('content', next === 'dark' ? '#08121d' : '#f3f7f8');
-    if (persist) {
-      try { localStorage.setItem('coordinate-theme', next); } catch (_) { /* Storage may be disabled. */ }
-    }
-    updateInputs();
-    drawMissionScene();
+    if (persist) { try { localStorage.setItem('coordinate-theme', next); } catch (_) {} }
     drawHeroScene();
   }
 
   let initialTheme = 'dark';
   try {
-    const savedTheme = localStorage.getItem('coordinate-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') initialTheme = savedTheme;
+    const saved = localStorage.getItem('coordinate-theme');
+    if (saved === 'light' || saved === 'dark') initialTheme = saved;
     else if (window.matchMedia('(prefers-color-scheme: light)').matches) initialTheme = 'light';
-  } catch (_) {
-    if (window.matchMedia('(prefers-color-scheme: light)').matches) initialTheme = 'light';
-  }
-  document.documentElement.dataset.theme = initialTheme;
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-    });
-  }
-  // Synchronize the button label and browser chrome with the initial theme.
-  if (themeToggle) {
-    const actionLabel = initialTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-    themeToggle.setAttribute('aria-label', actionLabel);
-    themeToggle.setAttribute('title', actionLabel);
-    themeToggle.setAttribute('aria-pressed', String(initialTheme === 'light'));
-    themeToggle.querySelector('.theme-toggle-icon').textContent = initialTheme === 'dark' ? '☼' : '☾';
-    themeToggle.querySelector('.theme-toggle-label').textContent = initialTheme === 'dark' ? 'LIGHT' : 'DARK';
-  }
-  if (themeMeta) themeMeta.setAttribute('content', initialTheme === 'dark' ? '#08121d' : '#f3f7f8');
+  } catch (_) { if (window.matchMedia('(prefers-color-scheme: light)').matches) initialTheme = 'light'; }
+  applyTheme(initialTheme, false);
+  if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-  function settings() {
-    return {
-      ugvX: +$('ugvX').value, ugvY: +$('ugvY').value, ugvSpeed: +$('ugvSpeed').value,
-      uavX: +$('uavX').value, uavY: +$('uavY').value, uavNominal: +$('uavNominal').value,
-      batteryInit: +$('batteryInit').value, batteryReserve: +$('batteryReserve').value,
-      spareBattery: $('spareBattery').checked,
-      windSpeed: +$('windSpeed').value, windAngle: +$('windAngle').value,
-      clearance: +$('clearance').value, timeWindow: +$('timeWindow').value,
-      serviceDuration: +$('serviceDuration').value
-    };
-  }
-
-  function windDirectionLabel(degrees) {
-    if (degrees === 0) return 'East';
-    if (degrees === 90) return 'North';
-    if (degrees === 180) return 'West';
-    if (degrees === 270) return 'South';
-    return 'Bearing';
-  }
-
-  function markCustom() {
-    customInputs = true;
-    const notice = $('customState');
-    notice.hidden = false;
-    $('approveDecision').disabled = true;
-    $('overrideDecision').disabled = true;
-    $('rejectDecision').disabled = true;
-    const s = settings();
-    const messages = [];
-    if (!s.spareBattery) messages.push('Spare battery is unavailable; the model precondition is not satisfied.');
-    if (s.batteryReserve >= s.batteryInit) messages.push('Minimum reserve must be lower than the initial battery level.');
-    if ([s.ugvX, s.ugvY, s.uavX, s.uavY].some(v => !Number.isFinite(v) || v < 0 || v > 2)) messages.push('Vehicle coordinates must remain inside the 2.0 × 2.0 km field.');
-    const strong = messages.length ? ` ${messages.join(' ')}` : '';
-    notice.querySelector('span:last-child').innerHTML = `<b>Custom visual inputs detected.</b> The worked-example results remain unchanged and must not be interpreted as results for your edited scenario. Re-load report defaults to restore the documented reference case.${strong}`;
-  }
-
-  function updateInputs() {
-    const s = settings();
-    $('ugvSpeedValue').textContent = `${s.ugvSpeed.toFixed(1)} km/h`;
-    $('uavNominalValue').textContent = `${s.uavNominal.toFixed(1)} km/h`;
-    $('batteryInitValue').textContent = `${s.batteryInit}%`;
-    $('batteryReserveValue').textContent = `${s.batteryReserve}%`;
-    $('windSpeedValue').textContent = `${s.windSpeed.toFixed(1)} km/h`;
-    $('windAngleValue').textContent = `${String(s.windAngle).padStart(3, '0')}° · ${windDirectionLabel(s.windAngle)}`;
-    $('clearanceValue').textContent = `${s.clearance} m`;
-
-    document.querySelectorAll('input[type="range"]').forEach(input => {
-      const min = +input.min, max = +input.max, val = +input.value;
-      const pct = ((val - min) / (max - min)) * 100;
-      const light = document.documentElement.dataset.theme === 'light';
-      const fill = light ? '#087f86' : '#54e2dc';
-      const rest = light ? '#d5e1e5' : '#263d4a';
-      input.style.background = `linear-gradient(90deg, ${fill} ${pct}%, ${rest} ${pct}%)`;
-    });
-    $('spareBattery').closest('.toggle-row').classList.toggle('toggle-off', !s.spareBattery);
-    drawMissionScene();
-  }
-
-  function canvasContext(canvas) {
+    function canvasContext(canvas) {
     const rect = canvas.getBoundingClientRect();
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.floor(rect.width * ratio));
@@ -724,194 +464,7 @@
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     return { ctx, w: rect.width, h: rect.height };
   }
-
-  function makeMap(w, h) {
-    const size = Math.min(w - 104, h - 82);
-    const left = (w - size) / 2 + 5;
-    const top = (h - size) / 2 + 4;
-    return {
-      left, top, size,
-      x: v => left + (v / 2) * size,
-      y: v => top + size - (v / 2) * size,
-      r: v => (v / 2) * size
-    };
-  }
-
-  function drawFieldGrid(ctx, map) {
-    const { left, top, size } = map;
-    ctx.save();
-    const lightTheme = document.documentElement.dataset.theme === 'light';
-    ctx.fillStyle = lightTheme ? '#eef5f2' : '#0d2632';
-    ctx.strokeStyle = lightTheme ? 'rgba(65, 112, 121, .22)' : 'rgba(119, 169, 180, .22)';
-    ctx.lineWidth = 1;
-    ctx.fillRect(left, top, size, size);
-    ctx.strokeRect(left, top, size, size);
-    // A fine 100 x 100 grid is represented by light sub-grid lines and 0.2 km labels.
-    for (let i = 0; i <= 10; i++) {
-      const p = left + (size * i / 10);
-      const q = top + (size * i / 10);
-      ctx.strokeStyle = lightTheme ? (i % 2 === 0 ? 'rgba(65, 112, 121, .20)' : 'rgba(65, 112, 121, .09)') : (i % 2 === 0 ? 'rgba(116, 176, 187, .22)' : 'rgba(116, 176, 187, .09)');
-      ctx.beginPath(); ctx.moveTo(p, top); ctx.lineTo(p, top + size); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(left, q); ctx.lineTo(left + size, q); ctx.stroke();
-      if (i % 2 === 0) {
-        ctx.font = '9px DM Mono, monospace'; ctx.fillStyle = lightTheme ? 'rgba(55, 88, 99, .78)' : 'rgba(160, 187, 196, .72)';
-        ctx.textAlign = 'center'; ctx.fillText((i / 5).toFixed(1), p, top + size + 17);
-        ctx.textAlign = 'right'; ctx.fillText((2 - i / 5).toFixed(1), left - 9, q + 3);
-      }
-    }
-    // Headland service road.
-    const roadY = map.y(1.6);
-    ctx.fillStyle = lightTheme ? 'rgba(8, 127, 134, .09)' : 'rgba(84, 226, 220, .075)';
-    ctx.fillRect(left, roadY - 13, size, 26);
-    ctx.strokeStyle = lightTheme ? 'rgba(8, 127, 134, .28)' : 'rgba(84, 226, 220, .20)';
-    ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(left, roadY); ctx.lineTo(left + size, roadY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = lightTheme ? 'rgba(8, 105, 113, .88)' : 'rgba(84,226,220,.72)'; ctx.textAlign = 'left';
-    ctx.fillText('HEADLAND SERVICE ROAD', left + 8, roadY - 19);
-    ctx.restore();
-  }
-
-  function drawRestrictedZone(ctx, map, x, y, radius, color, label, clearance) {
-    const px = map.x(x), py = map.y(y), r = map.r(radius), rb = map.r(radius + clearance);
-    ctx.save();
-    ctx.beginPath(); ctx.arc(px, py, rb, 0, Math.PI * 2);
-    ctx.fillStyle = `${color}12`; ctx.fill(); ctx.strokeStyle = `${color}80`; ctx.setLineDash([4, 5]); ctx.lineWidth = 1.1; ctx.stroke(); ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2);
-    ctx.fillStyle = `${color}24`; ctx.fill(); ctx.strokeStyle = `${color}b0`; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(px - 5, py - 5); ctx.lineTo(px + 5, py + 5); ctx.moveTo(px + 5, py - 5); ctx.lineTo(px - 5, py + 5);
-    ctx.strokeStyle = color; ctx.lineWidth = 1.3; ctx.stroke();
-    ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(label, px, py - rb - 8);
-    ctx.restore();
-  }
-
-  function routeFor(id, s) {
-    const start = [s.uavX, s.uavY];
-    if (id === 'M1') return [start, [1.20, 0.60], [0.80, 1.00], [0.40, 1.40], [0.40, 1.60]];
-    if (id === 'M2') return [start, [1.20, 0.60], [0.80, 1.00], [0.80, 1.60]];
-    return [start, [1.60, 0.70], [1.60, 1.20], [1.60, 1.60]];
-  }
-
-  function pathPoint(points, t) {
-    const lengths = [];
-    let total = 0;
-    for (let i = 1; i < points.length; i++) {
-      const len = Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
-      lengths.push(len); total += len;
-    }
-    let target = Math.max(0, Math.min(1, t)) * total;
-    for (let i = 0; i < lengths.length; i++) {
-      if (target <= lengths[i] || i === lengths.length - 1) {
-        const f = lengths[i] ? target / lengths[i] : 0;
-        return [
-          points[i][0] + (points[i + 1][0] - points[i][0]) * f,
-          points[i][1] + (points[i + 1][1] - points[i][1]) * f
-        ];
-      }
-      target -= lengths[i];
-    }
-    return points[points.length - 1];
-  }
-
-  function strokeRoute(ctx, map, points, color, dashed = false, width = 2.5) {
-    ctx.save(); ctx.beginPath();
-    points.forEach((p, i) => { const x = map.x(p[0]), y = map.y(p[1]); if (!i) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
-    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    if (dashed) ctx.setLineDash([7, 6]); ctx.stroke(); ctx.restore();
-  }
-
-  function drawUgv(ctx, x, y, label = 'UGV') {
-    ctx.save(); ctx.translate(x, y);
-    ctx.shadowColor = 'rgba(112,224,176,.55)'; ctx.shadowBlur = 16;
-    ctx.fillStyle = '#70e0b0'; ctx.strokeStyle = '#eafff4'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.roundRect(-10, -7, 20, 14, 4); ctx.fill(); ctx.stroke();
-    ctx.shadowBlur = 0; ctx.fillStyle = '#0b382d'; ctx.fillRect(-5, -4, 10, 8);
-    ctx.fillStyle = '#b6ffdb'; ctx.beginPath(); ctx.arc(-7, -9, 2.4, 0, Math.PI * 2); ctx.arc(7, -9, 2.4, 0, Math.PI * 2); ctx.fill();
-    ctx.font = '9px DM Mono, monospace'; ctx.fillStyle = '#a7f3ce'; ctx.textAlign = 'left'; ctx.fillText(label, 15, -8);
-    ctx.restore();
-  }
-
-  function drawUav(ctx, x, y, landed = false) {
-    ctx.save();
-    // Fixed 30 m layer is shown by a vertical projection stem while airborne.
-    if (!landed) {
-      ctx.strokeStyle = 'rgba(84,226,220,.55)'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x, y + 19); ctx.lineTo(x, y + 2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(84,226,220,.9)'; ctx.font = '8px DM Mono, monospace'; ctx.textAlign = 'left'; ctx.fillText('30 m', x + 13, y - 13);
-    }
-    ctx.shadowColor = 'rgba(84,226,220,.65)'; ctx.shadowBlur = 15;
-    ctx.fillStyle = landed ? '#a8e8e3' : '#54e2dc'; ctx.strokeStyle = '#e4ffff'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-    ctx.beginPath(); ctx.moveTo(x - 11, y); ctx.lineTo(x + 11, y); ctx.moveTo(x, y - 11); ctx.lineTo(x, y + 11); ctx.strokeStyle = '#54e2dc'; ctx.stroke();
-    ctx.beginPath(); [[-11,0],[11,0],[0,-11],[0,11]].forEach(([dx,dy])=>{ctx.moveTo(x+dx-3,y+dy);ctx.arc(x+dx,y+dy,2,0,Math.PI*2)}); ctx.stroke();
-    ctx.restore();
-  }
-
-  function drawCandidate(ctx, map, id) {
-    const c = candidates[id], x = map.x(c.point[0]), y = map.y(c.point[1]);
-    const selected = id === selectedCandidate;
-    ctx.save();
-    if (selected) { ctx.beginPath(); ctx.arc(x, y, 17 + Math.sin(Date.now()/380)*2, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(84,226,220,.55)'; ctx.lineWidth = 1.5; ctx.stroke(); }
-    ctx.fillStyle = selected ? '#087f86' : (document.documentElement.dataset.theme === 'light' ? '#dce9e8' : '#173c49'); ctx.strokeStyle = selected ? '#e1ffff' : (document.documentElement.dataset.theme === 'light' ? '#6d969b' : '#77a6b2'); ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.arc(x, y, selected ? 7 : 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.font = '9px DM Mono, monospace'; ctx.fillStyle = selected ? (document.documentElement.dataset.theme === 'light' ? '#075e66' : '#9dfcf2') : (document.documentElement.dataset.theme === 'light' ? '#536f78' : '#a6c0c9'); ctx.textAlign = 'center'; ctx.fillText(id, x, y - 14);
-    ctx.restore();
-  }
-
-  function drawMissionScene() {
-    const canvas = $('missionScene'); if (!canvas) return;
-    const { ctx, w, h } = canvasContext(canvas);
-    ctx.clearRect(0, 0, w, h);
-    const s = settings(), map = makeMap(w, h), c = candidates[selectedCandidate];
-    drawFieldGrid(ctx, map);
-    // The obstacle sets are vehicle-specific in the report. UGV can use the UAV-only area and vice versa.
-    drawRestrictedZone(ctx, map, 0.80, 1.00, 0.12, '#f4bd69', 'UGV RESTRICTED', s.clearance / 1000);
-    drawRestrictedZone(ctx, map, 1.40, 1.00, 0.10, '#fb7a7a', 'UAV RESTRICTED', s.clearance / 1000);
-
-    const node = c.point;
-    const ugvStart = [s.ugvX, s.ugvY];
-    const ugvRoute = [ugvStart, [node[0], ugvStart[1]], node];
-    const uavRoute = routeFor(selectedCandidate, s);
-    strokeRoute(ctx, map, ugvRoute, 'rgba(112,224,176,.96)', false, 3.2);
-    strokeRoute(ctx, map, uavRoute, 'rgba(84,226,220,.92)', true, 2.6);
-
-    // Planned UGV continuation to its depot/end point is a reference line only.
-    ctx.save(); ctx.strokeStyle = 'rgba(112,224,176,.22)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(map.x(node[0]), map.y(node[1])); ctx.lineTo(map.x(1.80), map.y(1.60)); ctx.stroke(); ctx.restore();
-
-    // Candidate markers are all placed along the approved headland service road.
-    Object.keys(candidates).forEach(id => drawCandidate(ctx, map, id));
-
-    // Animation progresses each resource on its own illustrative route.
-    let ugvT = 0, uavT = 0, landed = false;
-    if (isAnimating) {
-      ugvT = Math.min(1, previewProgress * 1.18);
-      uavT = Math.min(1, previewProgress * 1.08);
-      landed = previewProgress >= 0.70 && c.feasible;
-    } else if (previewProgress >= 1) { ugvT = 1; uavT = 1; landed = true; }
-    const ugvPos = [ugvStart[0] + (node[0] - ugvStart[0]) * ugvT, ugvStart[1] + (node[1] - ugvStart[1]) * ugvT];
-    const uavPos = pathPoint(uavRoute, uavT);
-
-    // Coordinate labels and vehicle symbols.
-    const lightTheme = document.documentElement.dataset.theme === 'light';
-    ctx.save(); ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = lightTheme ? 'rgba(55, 85, 98, .86)' : 'rgba(151,180,193,.75)'; ctx.textAlign = 'left';
-    ctx.fillText('UGV LAYER · Z = 0', map.left + 7, map.top + map.size + 35);
-    ctx.fillStyle = lightTheme ? 'rgba(8, 113, 120, .95)' : 'rgba(84,226,220,.85)'; ctx.fillText('UAV CRUISE LAYER · Z = 30 M', map.left + 7, map.top - 12);
-    ctx.restore();
-    drawUgv(ctx, map.x(ugvPos[0]), map.y(ugvPos[1]));
-    drawUav(ctx, map.x(uavPos[0]), map.y(uavPos[1]) - (landed ? 0 : 10), landed);
-
-    // Selected node label and service marker.
-    const nx = map.x(node[0]), ny = map.y(node[1]);
-    ctx.save(); ctx.strokeStyle = lightTheme ? '#087f86' : '#54e2dc'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(nx, ny + 14); ctx.lineTo(nx, ny + 31); ctx.stroke();
-    ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = lightTheme ? '#075e66' : '#9dfcf2'; ctx.textAlign = 'left'; ctx.fillText('BATTERY SWAP', nx + 12, ny + 28); ctx.restore();
-
-    // Wind arrow uses report convention: 0 degrees points East.
-    const a = -s.windAngle * Math.PI / 180;
-    const ax = map.left + map.size - 50, ay = map.top + 34;
-    ctx.save(); ctx.translate(ax, ay); ctx.rotate(a); ctx.strokeStyle = 'rgba(244,189,105,.88)'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(-17, 0); ctx.lineTo(17, 0); ctx.lineTo(10, -5); ctx.moveTo(17, 0); ctx.lineTo(10, 5); ctx.stroke();
-    ctx.rotate(-a); ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = '#f4bd69'; ctx.textAlign = 'right'; ctx.fillText(`${s.windSpeed.toFixed(1)} KM/H`, 24, 18); ctx.restore();
-  }
-
-  function drawHeroScene() {
+    function drawHeroScene() {
     const canvas = $('heroScene'); if (!canvas) return;
     const { ctx, w, h } = canvasContext(canvas); ctx.clearRect(0, 0, w, h);
     const cx = w * .5, cy = h * .55;
@@ -941,188 +494,44 @@
     ctx.restore();
   }
 
-  function updateSelectedCandidate() {
-    const c = candidates[selectedCandidate];
-    $('selectedTitle').textContent = c.label;
-    $('selectedStatus').textContent = c.status;
-    $('selectedStatus').className = `tag ${c.statusClass}`;
-    $('selectedMetrics').innerHTML = `
-      <div><span>${selectedCandidate === 'M3' ? 'NOMINAL UAV SPEED*' : 'OPTIMAL UAV SPEED'}</span><b>${c.speed} <small>km/h</small></b></div>
-      <div><span>TOTAL MISSION TIME</span><b>${c.total} <small>h</small></b></div>
-      <div><span>UGV ARRIVAL TIME</span><b>${c.tUGV} <small>h</small></b></div>
-      <div><span>UAV ARRIVAL TIME</span><b>${c.tUAV} <small>h</small></b></div>
-      <div><span>${c.waitResource === 'UAV' ? 'UAV HOVER WAIT' : c.waitResource === 'UGV' ? 'UGV IDLE WAIT' : 'WAITING'}</span><b>${c.wait} <small>min · ${c.waitResource}</small></b></div>
-      <div><span>FUEL PROXY</span><b>${c.fuel} <small>L*</small></b></div>
-      <div><span>UAV BATTERY USED</span><b>${c.battery} <small>%</small></b></div>
-      <div><span>OBJECTIVE SCORE J</span><b>${c.score}</b></div>`;
-    $('decisionContextTitle').textContent = `Recommendation ready for review · ${selectedCandidate}`;
-    $('decisionContextText').textContent = selectedCandidate === 'M1'
-      ? 'M1 is the recommended rank-1 option in the report worked example. Approve it, reject the recommendation, or select another feasible bay and override.'
-      : selectedCandidate === 'M2'
-        ? 'M2 is a feasible rank-2 alternative in the report worked example. Use the override action to record a manager-selected alternative.'
-        : 'M3 is infeasible in the report worked example. The interface must not allow an infeasible option to be approved or used as an override.';
-    $('approveDecision').disabled = !c.feasible || selectedCandidate !== 'M1' || customInputs;
-    $('overrideDecision').disabled = !c.feasible || selectedCandidate === 'M1' || customInputs;
-    $('rejectDecision').disabled = customInputs;
-    $('selectedExplanation').textContent = c.explanation;
-    document.querySelectorAll('.candidate-card').forEach(btn => btn.classList.toggle('selected', btn.dataset.candidate === selectedCandidate));
-    drawMissionScene();
-  }
-
-  function setTimeline(progress, finalInfeasible = false) {
-    const stages = [
-      [0.00, 'Ready for preview'], [0.16, 'UGV and UAV approaching'], [0.48, 'Rendezvous point reached'],
-      [0.68, 'UAV landing at z = 0'], [0.82, 'Stationary battery swap'], [1.00, finalInfeasible ? 'Reference case: no feasible rendezvous' : 'Preview complete']
-    ];
-    let current = 0;
-    stages.forEach(([p], i) => { if (progress >= p) current = i; });
-    const stageLabel = finalInfeasible && progress >= 0.68 ? 'No feasible rendezvous · swap not started' : stages[current][1];
-    $('missionStage').textContent = stageLabel;
-    $('timelineFill').style.width = `${progress * 100}%`;
-    document.querySelectorAll('.timeline-steps span').forEach((el, i) => {
-      el.classList.toggle('current', i === Math.min(4, Math.max(0, current - 1)));
-      el.classList.toggle('done', progress >= [0.16,0.48,0.68,0.82,1][i]);
+  const mobileMenu = $('mobileMenu');
+  const mainNav = $('mainNav');
+  if (mobileMenu && mainNav) {
+    mobileMenu.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      mobileMenu.setAttribute('aria-expanded', String(open));
     });
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      mobileMenu.setAttribute('aria-expanded', 'false');
+    }));
   }
 
-  function toast(message) {
-    const node = $('toast'); node.textContent = message; node.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove('show'), 3200);
-  }
-
-  function stopPreview() {
-    cancelAnimationFrame(animationFrame); isAnimating = false; animationStart = 0;
-    $('runPreview').innerHTML = 'Preview battery swap <span>▷</span>';
-  }
-
-  function animate(now) {
-    if (!isAnimating) return;
-    if (!animationStart) animationStart = now;
-    const elapsed = now - animationStart;
-    previewProgress = Math.min(1, elapsed / 7200);
-    drawMissionScene(); setTimeline(previewProgress, !candidates[selectedCandidate].feasible);
-    if (previewProgress >= 1) {
-      stopPreview(); $('sceneState').textContent = candidates[selectedCandidate].feasible ? 'VISUAL PREVIEW COMPLETE' : 'NO FEASIBLE RECOMMENDATION';
-      if (candidates[selectedCandidate].feasible) toast('Visual battery-swap sequence completed. No vehicle control was issued.');
-      else toast('M3 is infeasible in the report reference case; no service completion is shown.');
-      return;
-    }
-    animationFrame = requestAnimationFrame(animate);
-  }
-
-  function startPreview() {
-    stopPreview(); previewProgress = 0;
-    if (reducedMotion) {
-      previewProgress = 1; drawMissionScene(); setTimeline(1, !candidates[selectedCandidate].feasible);
-      $('sceneState').textContent = candidates[selectedCandidate].feasible ? 'VISUAL PREVIEW COMPLETE' : 'NO FEASIBLE RECOMMENDATION'; return;
-    }
-    isAnimating = true; $('sceneState').textContent = `MOVING TO ${selectedCandidate}`;
-    $('runPreview').innerHTML = 'Preview running <span>◌</span>';
-    setTimeline(0, !candidates[selectedCandidate].feasible);
-    animationFrame = requestAnimationFrame(animate);
-  }
-
-  function resetScene() {
-    stopPreview(); previewProgress = 0;
-    $('sceneState').textContent = 'READY FOR PREVIEW';
-    setTimeline(0, !candidates[selectedCandidate].feasible); drawMissionScene();
-  }
-
-  function restoreDefaults() {
-    Object.entries(defaults).forEach(([id, value]) => {
-      const el = $(id); if (!el) return;
-      if (el.type === 'checkbox') el.checked = value; else el.value = value;
-    });
-    customInputs = false; $('customState').hidden = true;
-    selectedCandidate = 'M1'; updateInputs(); updateSelectedCandidate(); resetScene();
-    toast('Report worked-example inputs restored.');
-  }
-
-  // Explicit back-to-top control. Do not rely only on hash navigation:
-  // this works consistently with the sticky header on desktop and mobile.
   const backToTop = $('backToTop');
-  if (backToTop) {
-    backToTop.addEventListener('click', () => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      try {
-        window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-      } catch (error) {
-        // Fallback for older browsers that do not support the options object.
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-      }
-    });
-  }
-
-  // Mobile navigation.
-  $('mobileMenu').addEventListener('click', () => {
-    const open = $('mainNav').classList.toggle('open'); $('mobileMenu').setAttribute('aria-expanded', String(open));
+  if (backToTop) backToTop.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
-  $('mainNav').querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    $('mainNav').classList.remove('open'); $('mobileMenu').setAttribute('aria-expanded', 'false');
-  }));
 
-  // Input interactions update only the visual scenario. They do not recompute model results.
-  document.querySelectorAll('.controls-panel input').forEach(el => {
-    el.addEventListener('input', () => { markCustom(); updateInputs(); if (isAnimating) resetScene(); });
-    el.addEventListener('change', () => { markCustom(); updateInputs(); });
-  });
-  $('runPreview').addEventListener('click', startPreview);
-  $('resetScene').addEventListener('click', resetScene);
-  $('restoreInputs').addEventListener('click', restoreDefaults);
-  document.querySelectorAll('.candidate-card').forEach(btn => btn.addEventListener('click', () => {
-    selectedCandidate = btn.dataset.candidate; resetScene(); updateSelectedCandidate();
-    $('sceneState').textContent = `${selectedCandidate} SELECTED`;
-  }));
-
-  const decisionRecords = [];
-  function recordDecision(action) {
-    if (customInputs) {
-      toast('Reload report defaults before recording a decision. Custom inputs have no recalculated model result.');
-      return;
-    }
-    const c = candidates[selectedCandidate];
-    if (action === 'APPROVED' && selectedCandidate !== 'M1') return;
-    if (action === 'OVERRIDE' && (!c.feasible || selectedCandidate === 'M1')) return;
-    if (action === 'REJECTED' && selectedCandidate === 'M3') {
-      // Rejecting the overall recommendation remains valid even when the highlighted alternative is infeasible.
-    }
-    const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const rationale = $('decisionRationale').value.trim() || (action === 'APPROVED' ? 'Manager approved the report reference recommendation.' : action === 'OVERRIDE' ? 'Manager selected a feasible alternative from the ranked list.' : 'Manager rejected the reference recommendation.');
-    decisionRecords.unshift({ action, candidate: selectedCandidate, timestamp, rationale });
-    $('decisionLog').innerHTML = decisionRecords.map(r => `
-      <div class="decision-record">
-        <span class="record-action ${r.action.toLowerCase()}">${r.action}</span>
-        <div class="record-main"><b>${r.candidate} · ${r.timestamp}</b><small>${r.rationale.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}</small></div>
-      </div>`).join('');
-    $('decisionRationale').value = '';
-    toast(`Manager decision recorded: ${action.toLowerCase()}.`);
-  }
-  $('approveDecision').addEventListener('click', () => recordDecision('APPROVED'));
-  $('overrideDecision').addEventListener('click', () => recordDecision('OVERRIDE'));
-  $('rejectDecision').addEventListener('click', () => recordDecision('REJECTED'));
-
-  // Section reveal and active navigation.
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
     }), { threshold: .08 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    const sections = [...document.querySelectorAll('main section[id]')];
     const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+      });
     }), { rootMargin: '-35% 0px -55% 0px' });
-    sections.forEach(section => navObserver.observe(section));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-  }
+    document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
+  } else { document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')); }
 
-  updateInputs(); updateSelectedCandidate(); setTimeline(0); drawHeroScene();
   function heroLoop() { drawHeroScene(); requestAnimationFrame(heroLoop); }
-  if (!reducedMotion) requestAnimationFrame(heroLoop);
-  window.addEventListener('resize', () => { drawMissionScene(); drawHeroScene(); });
+  drawHeroScene();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(heroLoop);
+  window.addEventListener('resize', drawHeroScene);
 })();
-
-  </script>
+</script>
 </body>
 </html>

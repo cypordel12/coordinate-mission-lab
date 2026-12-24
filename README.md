@@ -1,21 +1,13 @@
-# COORDINATE — single-file GitHub Pages update
+# COORDINATE multi-page website
 
-This package contains a self-contained `index.html` for the COORDINATE Mission Lab.
+This package separates the project overview from the interactive mission lab.
 
-## What is fixed
-- CSS is embedded directly into the HTML, so the visual design does not depend on `styles.css` being in the correct folder.
-- JavaScript is embedded directly into the HTML, so the theme switch, mission-lab controls, animations, decision actions, and Back to Top behavior do not depend on `app.js` being in the correct folder.
-- The `utm_source=chatgpt.com` URL cleanup remains in the page head and preserves any other query parameters and URL hash.
-- Dark/light theme toggle and saved preference are retained.
-- Back to Top remains a working button with reduced-motion support.
+## GitHub Pages deployment
+1. Upload `index.html` and `lab.html` to the repository root (the same folder where the current `index.html` lives).
+2. Replace the existing `index.html` with this package's `index.html`.
+3. Add `lab.html` alongside it.
+4. Commit both files to the branch used by GitHub Pages (usually `main`).
 
-## Upload to GitHub Pages
-1. Open the existing `coordinate-mission-lab` repository.
-2. Confirm that GitHub Pages publishes from `main` and `/(root)`.
-3. Upload **only `index.html`** from this package to the repository root and commit it to `main`.
-4. Wait for the Pages deployment, then open the site and hard-refresh with `Ctrl + F5`.
+Both pages are self-contained: styles and scripts are embedded in each HTML file. No external CSS or JavaScript files are required. Google Fonts are requested as a visual enhancement; system font fallbacks are included.
 
-The old `styles.css`, `app.js`, and `favicon.svg` files may remain in the repository; this `index.html` no longer depends on them.
-
-## Local validation
-The HTML includes the existing site code without changing the simulation's scope or model claims. The browser-side Python engine/API is still not connected; this remains the frontend prototype.
+The overview page's Mission lab navigation item, header call-to-action, and hero call-to-action all open `lab.html`. The lab page navigation links back to the relevant sections on `index.html`. Both pages preserve the shared light/dark theme preference and remove the exact `utm_source=chatgpt.com` tracking parameter from the displayed URL.
