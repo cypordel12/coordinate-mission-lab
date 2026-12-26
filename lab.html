@@ -320,7 +320,7 @@
 @media(max-width:800px){.theme-toggle{margin-left:0;margin-right:10px}.header-cta{margin-left:auto}}
 
   
-/* A real tick-box visual for the optional UGV field-boundary guard. */
+/* A real tick-box visual for the optional UGV road-corridor constraint. */
 .toggle-row.checkbox-row i{width:19px;height:19px;border-radius:4px;background:#172a35;border:1px solid #536b77;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .toggle-row.checkbox-row i::after{content:'✓';position:static;left:auto;top:auto;width:auto;height:auto;border-radius:0;background:none;color:transparent;opacity:0;box-shadow:none;font:700 13px/1 var(--sans);transition:opacity .15s}
 .toggle-row.checkbox-row input:checked+i{background:rgba(112,224,176,.13);border-color:rgba(112,224,176,.62)}
@@ -395,10 +395,10 @@
 <div class="number-control"><label for="ugvX">Start X <small>km</small></label><input id="ugvX" max="2" min="0" step="0.02" type="number" value="0.20"/></div>
 <div class="number-control"><label for="ugvY">Start Y <small>km</small></label><input id="ugvY" max="2" min="0" step="0.02" type="number" value="1.60"/></div>
 </div>
-<label class="toggle-row checkbox-row" id="ugvBoundaryToggleRow"><span><b>Keep UGV inside field boundary</b><small>Checked: stay within 2.0 × 2.0 km. Unchecked: allow up to 0.5 km beyond the field.</small></span><input checked="" id="ugvFieldLimit" type="checkbox"/><i></i></label>
-<div class="micro-note" id="ugvBoundaryNote">BOUNDARY GUARD · ENABLED · UGV stays within the 2.0 × 2.0 km operating field.</div>
+<label class="toggle-row checkbox-row" id="ugvRoadToggleRow"><span><b>Constrain UGV to Headland Service Road</b><small>Checked: keep the UGV in the road corridor (Y 1.54–1.66 km). Unchecked: allow routing elsewhere inside the field.</small></span><input checked="" id="ugvRoadLimit" type="checkbox"/><i></i></label>
+<div class="micro-note" id="ugvRoadNote">ROAD CONSTRAINT · ENABLED · UGV follows the Headland Service Road centreline.</div>
 <div class="range-control"><div class="range-label"><label for="ugvSpeed">Ground speed</label><output id="ugvSpeedValue">4.0 km/h</output></div><input id="ugvSpeed" max="5" min="3" step="0.1" type="range" value="4"/></div>
-<div class="micro-note">Meeting point is selected below. UGV movement is planned on a 4-directional grid.</div>
+<div class="micro-note">Meeting point is selected below. With the road constraint enabled, the UGV follows the Headland Service Road without grid detours.</div>
 <label class="toggle-row"><span><b>Compatible spare battery</b><small>One fully charged battery carried by UGV</small></span><input checked="" id="spareBattery" type="checkbox"/><i></i></label>
 </div>
 <div class="control-divider"></div>
@@ -493,7 +493,7 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const defaults = {
-    ugvX: 0.20, ugvY: 1.60, ugvSpeed: 4.0, ugvFieldLimit: true,
+    ugvX: 0.20, ugvY: 1.60, ugvSpeed: 4.0, ugvRoadLimit: true,
     uavX: 1.60, uavY: 0.20, uavNominal: 15.0,
     batteryInit: 70, batteryReserve: 20, spareBattery: true,
     windSpeed: 4.0, windAngle: 0, clearance: 40,
@@ -591,30 +591,35 @@
       uavX: +$('uavX').value, uavY: +$('uavY').value, uavNominal: +$('uavNominal').value,
       batteryInit: +$('batteryInit').value, batteryReserve: +$('batteryReserve').value,
       spareBattery: $('spareBattery').checked,
-      ugvFieldLimit: $('ugvFieldLimit').checked,
+      ugvRoadLimit: $('ugvRoadLimit').checked,
       windSpeed: +$('windSpeed').value, windAngle: +$('windAngle').value,
       clearance: +$('clearance').value, timeWindow: +$('timeWindow').value,
       serviceDuration: +$('serviceDuration').value
     };
   }
 
+  const ROAD_CENTER_Y = 1.60;
+  const ROAD_HALF_WIDTH = 0.06; // 120 m visual corridor, matching the map road band.
+  const ROAD_MIN_Y = ROAD_CENTER_Y - ROAD_HALF_WIDTH;
+  const ROAD_MAX_Y = ROAD_CENTER_Y + ROAD_HALF_WIDTH;
+
   function syncUgvCoordinateBounds(clampValues = true) {
-    const confined = $('ugvFieldLimit').checked;
-    const min = confined ? 0 : -0.5;
-    const max = confined ? 2 : 2.5;
-    ['ugvX', 'ugvY'].forEach(id => {
-      const input = $(id);
-      input.min = String(min);
-      input.max = String(max);
-      if (clampValues) {
-        const value = Number(input.value);
+    const confined = $('ugvRoadLimit').checked;
+    const xMin = 0, xMax = 2;
+    const yMin = confined ? ROAD_MIN_Y : 0;
+    const yMax = confined ? ROAD_MAX_Y : 2;
+    $('ugvX').min = String(xMin); $('ugvX').max = String(xMax);
+    $('ugvY').min = String(yMin); $('ugvY').max = String(yMax);
+    if (clampValues) {
+      for (const [id, min, max] of [['ugvX', xMin, xMax], ['ugvY', yMin, yMax]]) {
+        const input = $(id), value = Number(input.value);
         if (Number.isFinite(value)) input.value = String(Math.min(max, Math.max(min, value)));
       }
-    });
-    $('ugvBoundaryToggleRow').classList.toggle('toggle-off', !confined);
-    $('ugvBoundaryNote').textContent = confined
-      ? 'BOUNDARY GUARD · ENABLED · UGV stays within the 2.0 × 2.0 km operating field.'
-      : 'BOUNDARY GUARD · DISABLED · UGV may start and route up to 0.5 km outside the field.';
+    }
+    $('ugvRoadToggleRow').classList.toggle('toggle-off', !confined);
+    $('ugvRoadNote').textContent = confined
+      ? 'ROAD CONSTRAINT · ENABLED · UGV remains in the Headland Service Road corridor and follows its centreline.'
+      : 'ROAD CONSTRAINT · DISABLED · UGV may use the rest of the 2.0 × 2.0 km field.';
   }
 
   function windDirectionLabel(degrees) {
@@ -636,8 +641,9 @@
     const messages = [];
     if (!s.spareBattery) messages.push('Spare battery is unavailable; the model precondition is not satisfied.');
     if (s.batteryReserve >= s.batteryInit) messages.push('Minimum reserve must be lower than the initial battery level.');
-    const ugvMin = s.ugvFieldLimit ? 0 : -0.5, ugvMax = s.ugvFieldLimit ? 2 : 2.5;
-    if ([s.ugvX, s.ugvY].some(v => !Number.isFinite(v) || v < ugvMin || v > ugvMax) || [s.uavX, s.uavY].some(v => !Number.isFinite(v) || v < 0 || v > 2)) messages.push('UGV coordinates must respect the selected boundary range; UAV coordinates must remain inside the 2.0 × 2.0 km field.');
+    const ugvYMin = s.ugvRoadLimit ? ROAD_MIN_Y : 0;
+    const ugvYMax = s.ugvRoadLimit ? ROAD_MAX_Y : 2;
+    if (![s.ugvX, s.ugvY].every(Number.isFinite) || s.ugvX < 0 || s.ugvX > 2 || s.ugvY < ugvYMin || s.ugvY > ugvYMax || [s.uavX, s.uavY].some(v => !Number.isFinite(v) || v < 0 || v > 2)) messages.push('UGV coordinates must remain inside the selected road corridor or operating field; UAV coordinates must remain inside the 2.0 × 2.0 km field.');
     const strong = messages.length ? ` ${messages.join(' ')}` : '';
     notice.querySelector('span:last-child').innerHTML = `<b>Custom visual inputs detected.</b> The worked-example results remain unchanged and must not be interpreted as results for your edited scenario. Re-load report defaults to restore the documented reference case.${strong}`;
   }
@@ -678,8 +684,8 @@
   const GRID_STEP = 0.02; // 20 m cells, matching the report's 100 x 100 field grid.
 
   function makeMap(w, h, s) {
-    const min = s.ugvFieldLimit ? 0 : -0.5;
-    const max = s.ugvFieldLimit ? 2 : 2.5;
+    const min = 0;
+    const max = 2;
     const size = Math.max(120, Math.min(w - 104, h - 82));
     const left = (w - size) / 2 + 5;
     const top = (h - size) / 2 + 4;
@@ -692,6 +698,8 @@
     };
   }
 
+  let sRoadConstraintActive = true;
+
   function drawFieldGrid(ctx, map) {
     const { left, top, size } = map;
     const lightTheme = document.documentElement.dataset.theme === 'light';
@@ -699,7 +707,7 @@
     ctx.fillStyle = lightTheme ? '#e4eceb' : '#081923';
     ctx.fillRect(left, top, size, size);
 
-    // The actual operating field always remains 0..2 km, even in extended view mode.
+    // The operating field is always shown as its actual 0..2 km area.
     const fieldLeft = map.x(0), fieldRight = map.x(2);
     const fieldTop = map.y(2), fieldBottom = map.y(0);
     ctx.fillStyle = lightTheme ? '#eef5f2' : '#0d2632';
@@ -721,7 +729,7 @@
       }
     }
 
-    // Operating-field frame; orange dashed boundary appears when the guard is disabled.
+    // Operating-field frame.
     ctx.strokeStyle = map.min < 0
       ? (lightTheme ? 'rgba(178,112,42,.9)' : 'rgba(244,189,105,.9)')
       : (lightTheme ? 'rgba(8,127,134,.6)' : 'rgba(84,226,220,.52)');
@@ -733,14 +741,20 @@
     ctx.fillStyle = lightTheme ? '#087f86' : '#79dcd4';
     ctx.fillText('2.0 × 2.0 KM OPERATING FIELD', fieldLeft + 8, fieldTop + 14);
 
-    // Headland service road is confined to the operating field.
-    const roadY = map.y(1.6);
-    ctx.fillStyle = lightTheme ? 'rgba(8,127,134,.09)' : 'rgba(84,226,220,.075)';
-    ctx.fillRect(fieldLeft, roadY - map.r(0.055), fieldRight - fieldLeft, map.r(0.11));
-    ctx.strokeStyle = lightTheme ? 'rgba(8,127,134,.28)' : 'rgba(84,226,220,.20)';
+    // The road is a defined ground-vehicle corridor, 120 m wide around Y = 1.60 km.
+    const roadY = map.y(ROAD_CENTER_Y), roadHalf = map.r(ROAD_HALF_WIDTH);
+    const roadFill = sRoadConstraintActive ? (lightTheme ? 'rgba(8,127,134,.17)' : 'rgba(84,226,220,.14)') : (lightTheme ? 'rgba(8,127,134,.09)' : 'rgba(84,226,220,.075)');
+    ctx.fillStyle = roadFill;
+    ctx.fillRect(fieldLeft, roadY - roadHalf, fieldRight - fieldLeft, roadHalf * 2);
+    ctx.strokeStyle = sRoadConstraintActive ? (lightTheme ? 'rgba(8,127,134,.62)' : 'rgba(84,226,220,.58)') : (lightTheme ? 'rgba(8,127,134,.28)' : 'rgba(84,226,220,.20)');
+    ctx.lineWidth = sRoadConstraintActive ? 1.5 : 1;
+    ctx.setLineDash(sRoadConstraintActive ? [] : [5, 6]);
+    ctx.beginPath(); ctx.moveTo(fieldLeft, roadY - roadHalf); ctx.lineTo(fieldRight, roadY - roadHalf);
+    ctx.moveTo(fieldLeft, roadY + roadHalf); ctx.lineTo(fieldRight, roadY + roadHalf);
+    ctx.stroke();
     ctx.setLineDash([5, 6]); ctx.beginPath(); ctx.moveTo(fieldLeft, roadY); ctx.lineTo(fieldRight, roadY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = lightTheme ? 'rgba(8,105,113,.88)' : 'rgba(84,226,220,.72)';
-    ctx.fillText('HEADLAND SERVICE ROAD', fieldLeft + 8, roadY - map.r(0.055) - 6);
+    ctx.fillStyle = lightTheme ? 'rgba(8,105,113,.92)' : 'rgba(84,226,220,.82)';
+    ctx.fillText(sRoadConstraintActive ? 'HEADLAND SERVICE ROAD · UGV CORRIDOR' : 'HEADLAND SERVICE ROAD', fieldLeft + 8, roadY - roadHalf - 6);
     ctx.restore();
   }
 
@@ -792,10 +806,65 @@
     return groundSpeed >= 3 ? groundSpeed : null;
   }
 
+  function pointToSegmentDistance(point, a, b) {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const length2 = dx * dx + dy * dy;
+    if (!length2) return Math.hypot(point[0] - a[0], point[1] - a[1]);
+    const t = Math.max(0, Math.min(1, ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / length2));
+    return Math.hypot(point[0] - (a[0] + t * dx), point[1] - (a[1] + t * dy));
+  }
+
+  function ugvSegmentIsSafe(a, b, s) {
+    const zone = { x: 0.80, y: 1.00, radius: 0.12 + s.clearance / 1000 };
+    return pointToSegmentDistance([zone.x, zone.y], a, b) >= zone.radius + 1e-6;
+  }
+
+  // Greedy line-of-sight shortcutting removes grid stair-steps while preserving the circular safety buffer.
+  function smoothUgvGridPath(points, s) {
+    if (!points || points.length < 3) return points;
+    const smooth = [points[0]];
+    let i = 0;
+    while (i < points.length - 1) {
+      let j = points.length - 1;
+      while (j > i + 1 && !ugvSegmentIsSafe(points[i], points[j], s)) j--;
+      smooth.push(points[j]);
+      i = j;
+    }
+    return smooth;
+  }
+
+  function planUgvRoute(startPoint, goalPoint, s) {
+    const fieldValid = [...startPoint, ...goalPoint].every(Number.isFinite) &&
+      [...startPoint, ...goalPoint].every(v => v >= 0 && v <= 2);
+    if (!fieldValid) return { path: null, reason: 'UGV coordinates must remain inside the 2.0 × 2.0 km operating field.' };
+
+    if (s.ugvRoadLimit) {
+      if (startPoint[1] < ROAD_MIN_Y - 1e-8 || startPoint[1] > ROAD_MAX_Y + 1e-8) {
+        return { path: null, reason: 'UGV start position is outside the Headland Service Road corridor. Move its Y coordinate between 1.54 and 1.66 km.' };
+      }
+      const joinRoad = [startPoint[0], ROAD_CENTER_Y];
+      const roadGoal = [goalPoint[0], ROAD_CENTER_Y];
+      const raw = [startPoint, joinRoad, roadGoal];
+      const path = raw.filter((point, index) => index === 0 || Math.hypot(point[0] - raw[index - 1][0], point[1] - raw[index - 1][1]) > 1e-6);
+      for (let i = 1; i < path.length; i++) {
+        if (!ugvSegmentIsSafe(path[i - 1], path[i], s)) {
+          return { path: null, reason: 'Headland Service Road route intersects the UGV restricted-zone safety buffer.' };
+        }
+      }
+      const distance = path.slice(1).reduce((sum, point, i) => sum + Math.hypot(point[0] - path[i][0], point[1] - path[i][1]), 0);
+      return { path, costHours: distance / Math.max(0.1, s.ugvSpeed), reason: '' };
+    }
+
+    const grid = planAStar(startPoint, goalPoint, 'UGV', s);
+    if (!grid.path) return grid;
+    const smoothed = smoothUgvGridPath(grid.path, s);
+    const distance = smoothed.slice(1).reduce((sum, point, i) => sum + Math.hypot(point[0] - smoothed[i][0], point[1] - smoothed[i][1]), 0);
+    return { path: smoothed, costHours: distance / Math.max(0.1, s.ugvSpeed), reason: '' };
+  }
+
   function planAStar(startPoint, goalPoint, vehicle, s) {
-    const extended = vehicle === 'UGV' && !s.ugvFieldLimit;
-    const min = extended ? -0.5 : 0;
-    const max = extended ? 2.5 : 2;
+    const min = 0;
+    const max = 2;
     if (![...startPoint, ...goalPoint].every(Number.isFinite) || [...startPoint, ...goalPoint].some(v => v < min - 1e-8 || v > max + 1e-8)) {
       return { path: null, reason: `${vehicle} coordinate is outside the currently allowed operating boundary.` };
     }
@@ -914,11 +983,11 @@
 
   function buildRoutePlan(s) {
     const node = candidates[selectedCandidate].point;
-    const ugv = planAStar([s.ugvX, s.ugvY], node, 'UGV', s);
+    const ugv = planUgvRoute([s.ugvX, s.ugvY], node, s);
     const uav = planAStar([s.uavX, s.uavY], node, 'UAV', s);
     const ugvProfile = ugv.path ? profileRoute(ugv.path, 'UGV', s) : null;
     const uavProfile = uav.path ? profileRoute(uav.path, 'UAV', s) : null;
-    const continuation = ugv.path ? planAStar(node, [1.80, 1.60], 'UGV', s) : { path: null };
+    const continuation = ugv.path ? planUgvRoute(node, [1.80, 1.60], s) : { path: null };
     return {
       ugvPath: ugv.path, uavPath: uav.path,
       ugvProfile, uavProfile,
@@ -933,7 +1002,7 @@
   }
 
   function getRoutePlan(s) {
-    const key = [selectedCandidate, s.ugvX, s.ugvY, s.ugvSpeed, s.ugvFieldLimit, s.uavX, s.uavY, s.uavNominal, s.windSpeed, s.windAngle, s.clearance].join('|');
+    const key = [selectedCandidate, s.ugvX, s.ugvY, s.ugvSpeed, s.ugvRoadLimit, s.uavX, s.uavY, s.uavNominal, s.windSpeed, s.windAngle, s.clearance].join('|');
     if (key !== routePlanCacheKey || !routePlanCache) {
       routePlanCacheKey = key;
       routePlanCache = buildRoutePlan(s);
@@ -1023,7 +1092,7 @@
       return;
     }
     const ugvMinutes = plan.ugvTime * 60, uavMinutes = plan.uavTime * 60;
-    node.textContent = `Browser A* preview · UGV 4-dir ${plan.totalUGVDistance.toFixed(2)} km / ${ugvMinutes.toFixed(1)} min · UAV 8-dir wind-aware ${plan.totalUAVDistance.toFixed(2)} km / ${uavMinutes.toFixed(1)} min. Not the Python optimizer or live control.`;
+    node.textContent = `Browser route preview · UGV ${settings().ugvRoadLimit ? 'Headland Service Road' : 'smoothed 4-dir A*'} ${plan.totalUGVDistance.toFixed(2)} km / ${ugvMinutes.toFixed(1)} min · UAV 8-dir wind-aware A* ${plan.totalUAVDistance.toFixed(2)} km / ${uavMinutes.toFixed(1)} min. Not the Python optimizer or live control.`;
     node.style.color = '';
   }
 
@@ -1033,6 +1102,7 @@
     ctx.clearRect(0, 0, w, h);
     const s = settings(), map = makeMap(w, h, s), c = candidates[selectedCandidate];
     const plan = getRoutePlan(s);
+    sRoadConstraintActive = s.ugvRoadLimit;
     drawFieldGrid(ctx, map);
     drawRestrictedZone(ctx, map, 0.80, 1.00, 0.12, '#f4bd69', 'UGV RESTRICTED', s.clearance / 1000);
     drawRestrictedZone(ctx, map, 1.40, 1.00, 0.10, '#fb7a7a', 'UAV RESTRICTED', s.clearance / 1000);
@@ -1055,7 +1125,7 @@
 
     const lightTheme = document.documentElement.dataset.theme === 'light';
     ctx.save(); ctx.font = '8px DM Mono, monospace'; ctx.fillStyle = lightTheme ? 'rgba(55,85,98,.86)' : 'rgba(151,180,193,.75)'; ctx.textAlign = 'left';
-    ctx.fillText('UGV · Z = 0 · 4-DIR A*', map.left + 7, map.top + map.size + 35);
+    ctx.fillText(s.ugvRoadLimit ? 'UGV · Z = 0 · HEADLAND ROAD FOLLOWING' : 'UGV · Z = 0 · SMOOTHED 4-DIR A*', map.left + 7, map.top + map.size + 35);
     ctx.fillStyle = lightTheme ? 'rgba(8,113,120,.95)' : 'rgba(84,226,220,.85)'; ctx.fillText('UAV · Z = 30 M · WIND-AWARE 8-DIR A*', map.left + 7, map.top - 12);
     ctx.restore();
     drawUgv(ctx, map.x(ugvPos[0]), map.y(ugvPos[1]));
@@ -1195,7 +1265,7 @@
       previewProgress = 1; drawMissionScene(); setTimeline(1, !candidates[selectedCandidate].feasible);
       $('sceneState').textContent = candidates[selectedCandidate].feasible ? 'VISUAL PREVIEW COMPLETE' : 'NO FEASIBLE RECOMMENDATION'; return;
     }
-    isAnimating = true; $('sceneState').textContent = `FOLLOWING A* ROUTES TO ${selectedCandidate}`;
+    isAnimating = true; $('sceneState').textContent = `FOLLOWING ROAD / SAFE ROUTES TO ${selectedCandidate}`;
     $('runPreview').innerHTML = 'Preview running <span>◌</span>';
     setTimeline(0, !candidates[selectedCandidate].feasible);
     animationFrame = requestAnimationFrame(animate);
@@ -1245,17 +1315,17 @@
 
   // Input interactions update the browser-side route preview only; report result cards remain fixed.
   document.querySelectorAll('.controls-panel input').forEach(el => {
-    if (el.id === 'ugvFieldLimit') return;
+    if (el.id === 'ugvRoadLimit') return;
     el.addEventListener('input', () => { routePlanCacheKey = ''; markCustom(); updateInputs(); if (isAnimating) resetScene(); });
     el.addEventListener('change', () => { routePlanCacheKey = ''; markCustom(); updateInputs(); });
   });
-  $('ugvFieldLimit').addEventListener('change', () => {
+  $('ugvRoadLimit').addEventListener('change', () => {
     syncUgvCoordinateBounds(true);
     routePlanCacheKey = ''; markCustom();
     updateInputs(); resetScene();
-    toast($('ugvFieldLimit').checked
-      ? 'UGV field boundary guard enabled. Coordinates were kept inside 0–2 km.'
-      : 'UGV field boundary guard disabled. Start coordinates may extend to −0.5…2.5 km.');
+    toast($('ugvRoadLimit').checked
+      ? 'UGV constrained to the Headland Service Road. Start Y was kept inside the road corridor.'
+      : 'UGV road constraint disabled. It may now route anywhere inside the operating field.');
   });
   $('runPreview').addEventListener('click', startPreview);
   $('resetScene').addEventListener('click', resetScene);
